@@ -3,620 +3,970 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SpeedEX Transportation — Зернові перевезення</title>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>SpeedEX Transportation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--cx:#00BFFF;--cx2:#007FBF;--dark:#0d0d0d;--dark2:#141414;--dark3:#1a1a1a;--dark4:#222;--text:#e8e8e8;--text2:#a0a0a0;--border:rgba(0,191,255,0.15)}
+:root{
+  --cx:#00D4FF;--cx2:#0099CC;--cx-glow:rgba(0,212,255,0.18);
+  --bg:#070709;--s1:#0c0c0f;--s2:#111115;--s3:#16161b;--s4:#1c1c22;--s5:#222228;
+  --t1:#f2f2f4;--t2:#8888a0;--t3:#444458;
+  --br:rgba(255,255,255,0.06);--br-cx:rgba(0,212,255,0.18);
+}
 html{scroll-behavior:smooth}
-body{background:var(--dark);color:var(--text);font-family:'Mulish',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
-h1,h2,h3,h4{font-family:'Rajdhani',sans-serif;letter-spacing:.03em}
+body{background:var(--bg);color:var(--t1);font-family:'Outfit',sans-serif;overflow-x:hidden;line-height:1.6}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--s1)}
+::-webkit-scrollbar-thumb{background:var(--s5);border-radius:2px}
 
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,13,13,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:68px}
-.nav-logo{display:flex;align-items:center;gap:10px}
-.nav-logo img{height:48px;width:48px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(0,191,255,0.4))}
-.nav-brand{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;letter-spacing:.05em}
-.nav-brand span{color:var(--cx)}
-.nav-links{display:flex;gap:32px}
-.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:color .2s}
-.nav-links a:hover{color:var(--cx)}
-.nav-cta{background:var(--cx);color:var(--dark);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:10px 24px;border:none;cursor:pointer;border-radius:2px;transition:background .2s}
-.nav-cta:hover{background:#fff}
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:300;height:62px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 44px;
+  background:rgba(7,7,9,0.94);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--br);
+}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo img{height:40px;width:40px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(0,212,255,0.55))}
+.logo-text{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.06em;color:#fff;line-height:1}
+.logo-text span{color:var(--cx)}
+.logo-sub{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--t3);margin-top:1px;font-family:'Outfit',sans-serif;font-weight:400}
+nav ul{display:flex;gap:34px;list-style:none}
+nav ul a{font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--t3);transition:color 0.2s}
+nav ul a:hover{color:var(--cx)}
+.nav-btn{
+  font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.18em;
+  text-transform:uppercase;background:var(--cx);color:#000;padding:10px 22px;
+  border:none;cursor:pointer;transition:all 0.2s;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%)
+}
+.nav-btn:hover{background:#fff;transform:translateX(1px)}
 
-/* HERO */
-.hero{min-height:100vh;display:flex;align-items:center;background:var(--dark);position:relative;overflow:hidden;padding-top:68px}
-.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 70% 50%,rgba(0,191,255,.06) 0%,transparent 70%)}
-.hero-grid{position:absolute;inset:0;opacity:.035;background-image:linear-gradient(var(--cx) 1px,transparent 1px),linear-gradient(90deg,var(--cx) 1px,transparent 1px);background-size:60px 60px}
-.hero-content{position:relative;z-index:2;padding:0 80px;max-width:720px}
-.hero-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);padding:6px 16px;margin-bottom:28px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cx);border-radius:2px}
-.hero-tag::before{content:'';display:inline-block;width:6px;height:6px;background:var(--cx);border-radius:50%;animation:blink 2s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-.hero h1{font-size:clamp(44px,6.5vw,86px);font-weight:700;line-height:1;color:#fff;margin-bottom:10px}
-.hero h1 em{color:var(--cx);font-style:normal}
-.hero-sub{font-size:clamp(15px,2vw,20px);color:var(--text2);font-weight:300;margin-bottom:40px;max-width:520px;letter-spacing:.02em}
-.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
-.btn-primary{background:var(--cx);color:var(--dark);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;padding:14px 36px;border:none;cursor:pointer;border-radius:2px;transition:all .2s}
-.btn-primary:hover{background:#fff}
-.btn-outline{background:transparent;color:var(--text);font-family:'Rajdhani',sans-serif;font-weight:600;font-size:15px;letter-spacing:.1em;text-transform:uppercase;padding:13px 36px;border:1px solid rgba(255,255,255,.2);cursor:pointer;border-radius:2px;transition:all .2s}
-.btn-outline:hover{border-color:var(--cx);color:var(--cx)}
-.hero-stats{position:absolute;right:80px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:24px;z-index:2}
-.hero-stat{text-align:center}
-.hero-stat-num{font-family:'Rajdhani',sans-serif;font-size:44px;font-weight:700;color:var(--cx);line-height:1}
-.hero-stat-label{font-size:11px;color:var(--text2);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
-.hero-stat-div{width:1px;height:32px;background:var(--border);margin:0 auto}
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;padding-top:62px;
+  position:relative;overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(0,212,255,0.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,0.035) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 75% 80% at 35% 50%,black,transparent 80%);
+}
+.hero-glow{
+  position:absolute;right:-10%;top:20%;width:55%;height:65%;
+  background:radial-gradient(ellipse,rgba(0,180,220,0.05) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-scan{
+  position:absolute;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cx),transparent);
+  opacity:0.3;animation:scanline 9s ease-in-out infinite;
+}
+@keyframes scanline{0%{top:25%;opacity:0}8%{opacity:0.3}92%{opacity:0.3}100%{top:80%;opacity:0}}
+.hero-inner{position:relative;z-index:2;padding:0 80px;max-width:800px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--br-cx);padding:5px 15px;margin-bottom:30px;
+  font-size:10px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--cx);
+}
+.badge-dot{width:5px;height:5px;background:var(--cx);border-radius:50%;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(70px,10vw,130px);
+  line-height:0.9;color:#fff;letter-spacing:0.02em;margin-bottom:6px;
+}
+.hero h1 .c{color:var(--cx)}
+.hero-sub{
+  font-size:clamp(14px,1.5vw,17px);color:var(--t2);font-weight:300;
+  margin:22px 0 38px;max-width:500px;line-height:1.7;
+}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-cx{
+  font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.18em;
+  text-transform:uppercase;background:var(--cx);color:#000;padding:13px 30px;
+  border:none;cursor:pointer;transition:all 0.2s;
+  clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%)
+}
+.btn-cx:hover{background:#fff;transform:translateX(2px)}
+.btn-line{
+  font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.18em;
+  text-transform:uppercase;background:transparent;color:var(--t2);padding:12px 30px;
+  border:1px solid var(--br);cursor:pointer;transition:all 0.2s;
+  clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%)
+}
+.btn-line:hover{border-color:var(--cx);color:var(--cx)}
+.hero-stats{
+  position:absolute;right:60px;top:50%;transform:translateY(-50%);
+  z-index:2;display:flex;flex-direction:column;align-items:center;
+}
+.hstat{text-align:center;padding:18px 0}
+.hstat-v{
+  font-family:'Bebas Neue',sans-serif;font-size:54px;color:var(--cx);
+  line-height:1;letter-spacing:0.03em;
+}
+.hstat-l{font-size:9px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--t3);margin-top:4px}
+.hstat-div{width:1px;height:20px;background:var(--br)}
 
-/* FLEET 3D */
-.fleet-section{background:var(--dark2);padding:100px 0 0}
-.fleet-header{padding:0 80px;margin-bottom:32px}
-.section-tag{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cx);margin-bottom:12px}
-.section-title{font-size:clamp(30px,4vw,50px);font-weight:700;color:#fff;margin-bottom:14px;line-height:1.1}
-.section-sub{font-size:16px;color:var(--text2);max-width:560px;font-weight:300}
-.divider{width:60px;height:3px;background:var(--cx);margin:20px 0}
+/* ── SECTION BASICS ── */
+.sec{padding:88px 80px}
+.stag{font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--cx);margin-bottom:12px}
+.stitle{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,68px);color:#fff;line-height:1;letter-spacing:0.02em;margin-bottom:14px}
+.sdiv{width:36px;height:2px;background:var(--cx);margin:14px 0}
+.ssub{font-size:15px;color:var(--t2);font-weight:300;max-width:520px;line-height:1.75;margin-top:16px}
 
-.viewer-wrapper{position:relative;width:100%;height:600px;background:var(--dark3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;cursor:grab}
-.viewer-wrapper:active{cursor:grabbing}
-#three-canvas{display:block;width:100%;height:100%}
-.viewer-hint{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);border:1px solid var(--border);color:var(--text2);font-size:12px;letter-spacing:.08em;padding:7px 18px;border-radius:2px;backdrop-filter:blur(8px);pointer-events:none;white-space:nowrap;transition:opacity 1.2s}
-.truck-selector{display:flex;justify-content:center;gap:16px;padding:28px 80px 0;background:var(--dark2)}
-.truck-sel-btn{background:var(--dark3);border:1px solid var(--border);color:var(--text2);font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:12px 28px;cursor:pointer;border-radius:2px;transition:all .2s}
-.truck-sel-btn:hover,.truck-sel-btn.active{background:rgba(0,191,255,.1);border-color:var(--cx);color:var(--cx)}
-.truck-spec{display:flex;justify-content:center;gap:48px;padding:24px 80px 48px;background:var(--dark2);border-bottom:1px solid var(--border)}
-.spec-item{text-align:center}
-.spec-val{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;color:var(--cx)}
-.spec-key{font-size:11px;color:var(--text2);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+/* ── 3D FLEET ── */
+.fleet-sec{background:var(--s1);padding-bottom:0}
+.fleet-hdr{padding:0 80px 28px}
+#viewer{
+  position:relative;width:100%;height:620px;
+  background:#050507;overflow:hidden;cursor:grab;
+  border-top:1px solid var(--br);border-bottom:1px solid var(--br);
+}
+#viewer:active{cursor:grabbing}
+#cv{display:block;width:100%;height:100%}
+.v-hint{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+  background:rgba(0,0,0,0.65);border:1px solid var(--br-cx);
+  padding:6px 18px;font-size:10px;letter-spacing:0.1em;color:var(--t3);
+  backdrop-filter:blur(8px);pointer-events:none;transition:opacity 1.5s;white-space:nowrap;
+}
 
-/* ABOUT */
-.about{background:var(--dark2);padding:100px 80px}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:60px}
-.about-text p{color:var(--text2);margin-bottom:20px;font-weight:300;font-size:17px}
-.about-features{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
-.about-feat{border:1px solid var(--border);padding:20px;border-radius:2px;background:var(--dark3);transition:border-color .2s}
-.about-feat:hover{border-color:var(--cx)}
-.about-feat svg{width:26px;height:26px;margin-bottom:10px;color:var(--cx)}
-.about-feat h4{font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:5px;letter-spacing:.04em}
-.about-feat p{font-size:13px;color:var(--text2);margin:0}
-.about-visual{background:var(--dark3);border:1px solid var(--border);border-radius:4px;padding:32px;display:flex;flex-direction:column;gap:14px}
-.about-visual-title{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:4px;letter-spacing:.04em}
-.about-visual-sub{font-size:13px;color:var(--text2);margin-bottom:16px}
-.truck-card{background:var(--dark4);border:1px solid var(--border);border-radius:4px;padding:16px 20px;display:flex;align-items:center;gap:16px;transition:border-color .2s}
-.truck-card:hover{border-color:var(--cx)}
-.truck-info h4{font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:2px}
-.truck-info p{font-size:13px;color:var(--text2)}
-.truck-badge{margin-left:auto;background:rgba(0,191,255,.1);color:var(--cx);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:2px;border:1px solid var(--border);white-space:nowrap}
+/* Tooltip */
+#tooltip{
+  position:absolute;pointer-events:none;z-index:50;
+  background:rgba(7,7,9,0.95);border:1px solid var(--br-cx);
+  padding:14px 18px;min-width:200px;max-width:260px;
+  opacity:0;transition:opacity 0.25s;
+  box-shadow:0 0 24px rgba(0,212,255,0.12);
+}
+#tooltip.show{opacity:1}
+.tt-title{font-family:'Bebas Neue',sans-serif;font-size:20px;color:#fff;letter-spacing:0.04em;margin-bottom:8px}
+.tt-row{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px solid var(--br)}
+.tt-row:last-child{border-bottom:none}
+.tt-key{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3)}
+.tt-val{font-size:12px;font-weight:500;color:var(--t1)}
 
-/* SERVICES */
-.services{background:var(--dark);padding:100px 80px}
-.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
-.service-card{background:var(--dark3);border:1px solid var(--border);border-radius:4px;padding:34px 26px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
-.service-card:hover{border-color:var(--cx);transform:translateY(-4px)}
-.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--cx);transform:scaleX(0);transform-origin:left;transition:transform .3s}
-.service-card:hover::before{transform:scaleX(1)}
-.service-num{font-family:'Rajdhani',sans-serif;font-size:48px;font-weight:700;color:rgba(0,191,255,.07);position:absolute;top:14px;right:18px;line-height:1}
-.service-icon{font-size:32px;margin-bottom:16px}
-.service-card h3{font-family:'Rajdhani',sans-serif;font-size:21px;font-weight:700;color:#fff;margin-bottom:10px}
-.service-card p{font-size:14px;color:var(--text2);font-weight:300;line-height:1.7}
+.fleet-tabs{display:flex;justify-content:center;background:var(--s2);border-bottom:1px solid var(--br)}
+.ftab{
+  font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.14em;
+  text-transform:uppercase;padding:15px 36px;cursor:pointer;border:none;
+  background:transparent;color:var(--t3);border-bottom:2px solid transparent;
+  margin-bottom:-1px;transition:all 0.2s;
+}
+.ftab:hover{color:var(--t2)}
+.ftab.on{color:var(--cx);border-bottom-color:var(--cx)}
+.fleet-specs{display:flex;justify-content:center;background:var(--s2)}
+.fspec{
+  text-align:center;padding:22px 38px;
+  border-right:1px solid var(--br);
+}
+.fspec:first-child{border-left:1px solid var(--br)}
+.fspec-v{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--cx);letter-spacing:0.03em;line-height:1}
+.fspec-k{font-size:9px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--t3);margin-top:5px}
 
-/* COVERAGE */
-.coverage{background:var(--dark2);padding:100px 80px}
-.coverage-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;margin-top:56px}
-.map-container{background:var(--dark3);border:1px solid var(--border);border-radius:4px;overflow:hidden;height:420px}
-.coverage-item{border-left:3px solid var(--cx);padding-left:20px;margin-bottom:22px}
-.coverage-item h4{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:5px}
-.coverage-item p{font-size:14px;color:var(--text2);font-weight:300}
-.route-list{display:flex;flex-direction:column;gap:10px;margin-top:22px}
-.route-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--dark3);border:1px solid var(--border);border-radius:2px}
-.route-dot{width:7px;height:7px;background:var(--cx);border-radius:50%;flex-shrink:0}
-.route-item span{font-size:14px;color:var(--text2)}
-.route-item strong{color:var(--text);font-weight:500}
+/* ── ABOUT ── */
+.about-sec{background:var(--s2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:52px;align-items:start}
+.about-txt p{font-size:15px;color:var(--t2);font-weight:300;line-height:1.8;margin-bottom:16px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.feat{
+  padding:18px;background:var(--s3);border:1px solid var(--br);
+  border-top:2px solid transparent;transition:all 0.2s;
+}
+.feat:hover{border-top-color:var(--cx);background:var(--s4)}
+.feat svg{width:20px;height:20px;stroke:var(--cx);fill:none;stroke-width:1.5;stroke-linecap:round;margin-bottom:10px}
+.feat-t{font-family:'Bebas Neue',sans-serif;font-size:18px;color:#fff;letter-spacing:0.03em;margin-bottom:4px}
+.feat-c{font-size:12px;color:var(--t3);line-height:1.6}
+.fleet-panel{background:var(--s3);border:1px solid var(--br);padding:26px}
+.fp-title{font-family:'Bebas Neue',sans-serif;font-size:20px;color:#fff;letter-spacing:0.04em;margin-bottom:3px}
+.fp-sub{font-size:11px;color:var(--t3);margin-bottom:18px;letter-spacing:0.06em}
+.trow{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;
+  background:var(--s4);border:1px solid var(--br);margin-bottom:9px;transition:border-color 0.2s;
+}
+.trow:last-child{margin-bottom:0}
+.trow:hover{border-color:var(--br-cx)}
+.trow-ico{
+  width:34px;height:34px;background:var(--s5);display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.trow-ico svg{width:18px;height:18px;stroke:var(--cx);fill:none;stroke-width:1.5}
+.trow-name{font-family:'Bebas Neue',sans-serif;font-size:16px;color:#fff;letter-spacing:0.03em}
+.trow-sub{font-size:11px;color:var(--t3)}
+.trow-status{
+  margin-left:auto;font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+  padding:4px 9px;background:rgba(0,212,255,0.08);color:var(--cx);border:1px solid var(--br-cx);
+  white-space:nowrap;
+}
 
-/* CONTACT */
-.contact{background:var(--dark);padding:100px 80px}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:56px}
-.contact-info{display:flex;flex-direction:column;gap:22px}
-.contact-item{display:flex;align-items:flex-start;gap:14px}
-.contact-item-icon{width:42px;height:42px;background:rgba(0,191,255,.1);border:1px solid var(--border);border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--cx)}
-.contact-item-text h4{font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:3px}
-.contact-item-text p{font-size:14px;color:var(--text2)}
-.form-group{margin-bottom:16px}
-.form-group label{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text2);margin-bottom:7px}
-.form-group input,.form-group textarea,.form-group select{width:100%;background:var(--dark3);border:1px solid var(--border);color:var(--text);padding:11px 14px;font-family:'Mulish',sans-serif;font-size:15px;border-radius:2px;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none}
-.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--cx)}
-.form-group textarea{min-height:110px;resize:vertical}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.submit-btn{width:100%;background:var(--cx);color:var(--dark);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;letter-spacing:.1em;text-transform:uppercase;padding:15px;border:none;cursor:pointer;border-radius:2px;margin-top:6px;transition:background .2s}
-.submit-btn:hover{background:#fff}
+/* ── SERVICES ── */
+.srv-sec{background:var(--bg)}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:48px;background:var(--br)}
+.scard{
+  background:var(--s1);padding:34px 26px;position:relative;overflow:hidden;transition:background 0.2s;
+}
+.scard::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--cx);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;
+}
+.scard:hover{background:var(--s2)}
+.scard:hover::after{transform:scaleX(1)}
+.snum{
+  font-family:'Bebas Neue',sans-serif;font-size:64px;color:rgba(255,255,255,0.025);
+  position:absolute;top:10px;right:14px;line-height:1;letter-spacing:-0.02em;
+}
+.scard-icon{margin-bottom:16px;width:48px;height:48px;object-fit:contain}
+.scard-t{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:0.02em;margin-bottom:9px}
+.scard-c{font-size:13px;color:var(--t3);line-height:1.7;font-weight:300}
 
-footer{background:var(--dark2);border-top:1px solid var(--border);padding:36px 80px;display:flex;align-items:center;justify-content:space-between}
-.footer-brand{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700}
-.footer-brand span{color:var(--cx)}
-.footer-copy{font-size:13px;color:var(--text2)}
-.footer-links{display:flex;gap:24px}
-.footer-links a{font-size:13px;color:var(--text2);text-decoration:none}
-.footer-links a:hover{color:var(--cx)}
+/* ── COVERAGE ── */
+.cov-sec{background:var(--s2)}
+.cov-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;margin-top:48px;align-items:start}
+.map-box{background:var(--s3);border:1px solid var(--br);overflow:hidden;aspect-ratio:4/3}
+.cov-r{display:flex;flex-direction:column;gap:0}
+.cov-pt{border-left:2px solid var(--cx);padding:0 0 24px 20px;margin-bottom:0}
+.cov-pt:last-of-type{padding-bottom:0}
+.cov-pt-t{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:0.03em;margin-bottom:6px}
+.cov-pt-c{font-size:13px;color:var(--t3);line-height:1.65;font-weight:300}
+.routes{display:flex;flex-direction:column;gap:7px;margin-top:20px}
+.ritem{
+  display:flex;align-items:center;gap:10px;padding:10px 13px;
+  background:var(--s3);border:1px solid var(--br);font-size:13px;color:var(--t2);
+  transition:border-color 0.2s;
+}
+.ritem:hover{border-color:var(--br-cx)}
+.rdot{width:5px;height:5px;background:var(--cx);border-radius:50%;flex-shrink:0}
 
-@media(max-width:900px){
-  nav{padding:0 20px} .nav-links{display:none}
-  .hero-content{padding:0 24px} .hero-stats{display:none}
-  .fleet-header,.truck-selector,.truck-spec{padding-left:24px;padding-right:24px}
-  .about,.services,.coverage,.contact{padding:60px 24px}
-  .about-grid,.coverage-inner,.contact-grid{grid-template-columns:1fr;gap:40px}
-  .services-grid{grid-template-columns:1fr}
-  footer{flex-direction:column;gap:16px;padding:28px 24px;text-align:center}
+/* ── CONTACT ── */
+.con-sec{background:var(--bg)}
+.con-grid{display:grid;grid-template-columns:1fr 1.45fr;gap:68px;margin-top:48px}
+.con-intro{font-size:15px;color:var(--t2);font-weight:300;line-height:1.75;margin-bottom:28px}
+.citem{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--br)}
+.citem:first-of-type{border-top:1px solid var(--br)}
+.cico{
+  width:34px;height:34px;background:rgba(0,212,255,0.08);border:1px solid var(--br-cx);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.cico svg{width:15px;height:15px;stroke:var(--cx);fill:none;stroke-width:1.5;stroke-linecap:round}
+.clabel{font-size:9px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--t3);margin-bottom:2px}
+.cval{font-size:14px;color:var(--t2)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:9px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--t3)}
+.field input,.field select,.field textarea{
+  background:var(--s2);border:1px solid var(--br);color:var(--t1);
+  padding:11px 13px;font-family:'Outfit',sans-serif;font-size:14px;
+  outline:none;transition:border-color 0.2s;resize:none;-webkit-appearance:none;appearance:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cx)}
+.field textarea{min-height:105px}
+.sbtn{
+  width:100%;margin-top:5px;font-family:'Outfit',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;
+  background:var(--cx);color:#000;padding:15px;border:none;cursor:pointer;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  transition:background 0.2s;
+}
+.sbtn:hover{background:#fff}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--s1);border-top:1px solid var(--br);
+  padding:30px 80px;display:flex;align-items:center;justify-content:space-between;
+}
+.flogo{display:flex;align-items:center;gap:8px}
+.flogo img{width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 0 5px rgba(0,212,255,0.4))}
+.flogo-t{font-family:'Bebas Neue',sans-serif;font-size:18px;color:#fff;letter-spacing:0.05em}
+.flogo-t span{color:var(--cx)}
+.fcopy{font-size:11px;color:var(--t3)}
+.fnav{display:flex;gap:22px}
+.fnav a{font-size:10px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+.fnav a:hover{color:var(--cx)}
+
+@media(max-width:960px){
+  nav{padding:0 20px} nav ul{display:none}
+  .hero-inner{padding:0 24px} .hero-stats{display:none}
+  .sec{padding:56px 24px}
+  .fleet-hdr{padding:0 24px 24px}
+  .fleet-specs{flex-wrap:wrap} .fspec{padding:15px 18px}
+  .about-grid,.cov-grid,.con-grid{grid-template-columns:1fr;gap:36px}
+  .srv-grid{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:14px;padding:24px;text-align:center}
 }
 </style>
 </head>
 <body>
 
+<!-- NAV -->
 <nav>
-  <div class="nav-logo">
-    <img src="data:image/png;base64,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" alt="SpeedEX logo">
-    <span class="nav-brand">Speed<span>EX</span></span>
+  <div class="logo" onclick="scrollTo(0,0)">
+    <img src="data:image/png;base64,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" alt="SpeedEX">
+    <div>
+      <div class="logo-text">Speed<span>EX</span></div>
+      <div class="logo-sub">Transportation</div>
+    </div>
   </div>
-  <div class="nav-links">
-    <a href="#about">Про нас</a>
-    <a href="#fleet">Парк</a>
-    <a href="#services">Послуги</a>
-    <a href="#coverage">Зона покриття</a>
-    <a href="#contact">Контакти</a>
-  </div>
-  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Залишити заявку</button>
+  <ul>
+    <li><a href="#about">Про нас</a></li>
+    <li><a href="#fleet">Парк</a></li>
+    <li><a href="#services">Послуги</a></li>
+    <li><a href="#coverage">Покриття</a></li>
+    <li><a href="#contact">Контакти</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Залишити заявку</button>
 </nav>
 
+<!-- HERO -->
 <section class="hero" id="home">
-  <div class="hero-bg"></div>
   <div class="hero-grid"></div>
-  <div class="hero-content">
-    <div class="hero-tag">Зернові перевезення · Мукачево</div>
-    <h1>Швидко.<br><em>Надійно.</em><br>SpeedEX.</h1>
-    <p class="hero-sub">Спеціалізована логістика зернових культур. Сучасний парк зерновозів STAS. Volvo FH500 2020.</p>
+  <div class="hero-glow"></div>
+  <div class="hero-scan"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="badge-dot"></span>Зернові перевезення · Мукачево</div>
+    <h1>Швидко.<br><span class="c">Надійно.</span><br>SpeedEX.</h1>
+    <p class="hero-sub">Спеціалізована логістика зернових культур по всій Україні. Парк Volvo FH500 + причепи STAS. База — Мукачево, Закарпаття.</p>
     <div class="hero-btns">
-      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Замовити перевезення</button>
-      <button class="btn-outline" onclick="document.getElementById('fleet').scrollIntoView({behavior:'smooth'})">Переглянути парк 3D</button>
+      <button class="btn-cx" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Замовити перевезення</button>
+      <button class="btn-line" onclick="document.getElementById('fleet').scrollIntoView({behavior:'smooth'})">Переглянути парк 3D</button>
     </div>
   </div>
   <div class="hero-stats">
-    <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">Зерновози</div></div>
-    <div class="hero-stat-div"></div>
-    <div class="hero-stat"><div class="hero-stat-num">24/7</div><div class="hero-stat-label">На зв'язку</div></div>
-    <div class="hero-stat-div"></div>
-    <div class="hero-stat"><div class="hero-stat-num">UA</div><div class="hero-stat-label">Покриття</div></div>
+    <div class="hstat"><div class="hstat-v">3</div><div class="hstat-l">Зерновози</div></div>
+    <div class="hstat-div"></div>
+    <div class="hstat"><div class="hstat-v">24/7</div><div class="hstat-l">На зв'язку</div></div>
+    <div class="hstat-div"></div>
+    <div class="hstat"><div class="hstat-v">UA</div><div class="hstat-l">Покриття</div></div>
   </div>
 </section>
 
-<div class="fleet-section" id="fleet">
-  <div class="fleet-header">
-    <div class="section-tag">Парк техніки · 3D Огляд</div>
-    <h2 class="section-title">Volvo FH500 + STAS Зерновоз</h2>
-    <div class="divider"></div>
-    <p class="section-sub">Оберніть модель мишею або пальцем щоб оглянути з будь-якого боку. Скролл — масштаб.</p>
+<!-- FLEET 3D -->
+<div class="fleet-sec" id="fleet">
+  <div class="fleet-hdr sec" style="padding-bottom:28px">
+    <div class="stag">Парк техніки · 3D Огляд</div>
+    <div class="stitle">Volvo FH500 + STAS Зерновоз</div>
+    <div class="sdiv"></div>
+    <p class="ssub" style="font-size:14px">Натисніть на будь-яку деталь автопоїзда — отримаєте технічні характеристики. Тягніть мишею для обертання.</p>
   </div>
-  <div class="viewer-wrapper" id="viewer-wrapper">
-    <canvas id="three-canvas"></canvas>
-    <div class="viewer-hint" id="viewer-hint">🖱&nbsp; Тягніть для обертання &nbsp;·&nbsp; Скрол для масштабу</div>
+  <div id="viewer">
+    <canvas id="cv"></canvas>
+    <div class="v-hint" id="vhint">🖱 Тягніть · Клік на деталь · Скрол = масштаб</div>
+    <div id="tooltip">
+      <div class="tt-title" id="tt-title">—</div>
+      <div id="tt-rows"></div>
+    </div>
   </div>
-  <div class="truck-selector">
-    <button class="truck-sel-btn active" onclick="selectTruck(0,this)">Зерновоз #01</button>
-    <button class="truck-sel-btn" onclick="selectTruck(1,this)">Зерновоз #02</button>
-    <button class="truck-sel-btn" onclick="selectTruck(2,this)">Зерновоз #03</button>
+  <div class="fleet-tabs">
+    <button class="ftab on" onclick="selUnit(0,this)">Зерновоз #01</button>
+    <button class="ftab" onclick="selUnit(1,this)">Зерновоз #02</button>
+    <button class="ftab" onclick="selUnit(2,this)">Зерновоз #03</button>
   </div>
-  <div class="truck-spec">
-    <div class="spec-item"><div class="spec-val">500</div><div class="spec-key">к.с. Двигун</div></div>
-    <div class="spec-item"><div class="spec-val">~28т</div><div class="spec-key">Вантажопідйомність</div></div>
-    <div class="spec-item"><div class="spec-val">2020</div><div class="spec-key">Рік випуску</div></div>
-    <div class="spec-item"><div class="spec-val">STAS</div><div class="spec-key">Причіп</div></div>
-    <div class="spec-item"><div class="spec-val">Чорний</div><div class="spec-key">Колір</div></div>
+  <div class="fleet-specs">
+    <div class="fspec"><div class="fspec-v">500</div><div class="fspec-k">к.с. двигун</div></div>
+    <div class="fspec"><div class="fspec-v">~28т</div><div class="fspec-k">вантажопідйомність</div></div>
+    <div class="fspec"><div class="fspec-v">2020</div><div class="fspec-k">рік випуску</div></div>
+    <div class="fspec"><div class="fspec-v">STAS</div><div class="fspec-k">тип причепу</div></div>
+    <div class="fspec"><div class="fspec-v">Чорний</div><div class="fspec-k">колір</div></div>
   </div>
 </div>
 
-<section class="about" id="about">
-  <div class="section-tag">Про компанію</div>
-  <h2 class="section-title">SpeedEX Transportation</h2>
-  <div class="divider"></div>
+<!-- ABOUT -->
+<section class="sec about-sec" id="about">
+  <div class="stag">Про компанію</div>
+  <div class="stitle">SpeedEX Transportation</div>
+  <div class="sdiv"></div>
   <div class="about-grid">
-    <div class="about-text">
-      <p>Ми — сучасна транспортна компанія зі спеціалізацією на перевезенні зернових культур. Базуємося у Мукачеві, Закарпаття, і обслуговуємо агропідприємства по всій Україні.</p>
-      <p>Наш парк складається з трьох тягачів Volvo FH500 2020 року з причепами-зерновозами STAS чорного кольору. Висока вантажопідйомність, надійність та точне дотримання термінів — наші головні пріоритети.</p>
-      <div class="about-features">
-        <div class="about-feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-          <h4>Сертифіковані авто</h4><p>Volvo FH500 2020 р. з усіма дозволами</p>
-        </div>
-        <div class="about-feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <h4>Точні терміни</h4><p>Доставка у зазначений час без затримок</p>
-        </div>
-        <div class="about-feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <h4>Збереження вантажу</h4><p>Герметичні кузови STAS для захисту зерна</p>
-        </div>
-        <div class="about-feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 012 .9h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
-          <h4>Підтримка 24/7</h4><p>Менеджер завжди на зв'язку</p>
-        </div>
+    <div class="about-txt">
+      <p>Ми — спеціалізована транспортна компанія з вузькою фокусацією на перевезенні зернових і олійних культур. База — Мукачево, Закарпаття. Обслуговуємо агропідприємства, елеватори та трейдерів по всій Україні.</p>
+      <p>Парк складається з трьох тягачів Volvo FH500 2020 року в парі з причепами-зерновозами STAS чорного кольору. Висока вантажопідйомність, герметичні кузови, жорстка пунктуальність.</p>
+      <div class="feats">
+        <div class="feat"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg><div class="feat-t">Сертифіковані авто</div><div class="feat-c">Volvo FH500 2020. Усі дозволи та техогляди.</div></div>
+        <div class="feat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div class="feat-t">Точні терміни</div><div class="feat-c">Диспетчерський контроль кожного рейсу.</div></div>
+        <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><div class="feat-t">Збереження вантажу</div><div class="feat-c">Герметичні кузови STAS. Контроль вологості.</div></div>
+        <div class="feat"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 012 .9h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg><div class="feat-t">Підтримка 24/7</div><div class="feat-c">Менеджер на зв'язку цілодобово.</div></div>
       </div>
     </div>
-    <div class="about-visual">
-      <div class="about-visual-title">ПАРК ЗЕРНОВОЗІВ</div>
-      <div class="about-visual-sub">3 одиниці техніки · База Мукачево</div>
-      <div class="truck-card"><div style="font-size:24px;min-width:34px;text-align:center">🚛</div><div class="truck-info"><h4>Volvo FH500 #01</h4><p>STAS зерновоз · Чорний · 2020</p></div><div class="truck-badge">Готовий</div></div>
-      <div class="truck-card"><div style="font-size:24px;min-width:34px;text-align:center">🚛</div><div class="truck-info"><h4>Volvo FH500 #02</h4><p>STAS зерновоз · Чорний · 2020</p></div><div class="truck-badge">Готовий</div></div>
-      <div class="truck-card"><div style="font-size:24px;min-width:34px;text-align:center">🚛</div><div class="truck-info"><h4>Volvo FH500 #03</h4><p>STAS зерновоз · Чорний · 2020</p></div><div class="truck-badge">Готовий</div></div>
+    <div class="fleet-panel">
+      <div class="fp-title">Парк зерновозів</div>
+      <div class="fp-sub">3 одиниці · База Мукачево</div>
+      <div class="trow"><div class="trow-ico"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="trow-name">Volvo FH500 #01</div><div class="trow-sub">STAS зерновоз · Чорний · 2020</div></div><div class="trow-status">Готовий</div></div>
+      <div class="trow"><div class="trow-ico"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="trow-name">Volvo FH500 #02</div><div class="trow-sub">STAS зерновоз · Чорний · 2020</div></div><div class="trow-status">Готовий</div></div>
+      <div class="trow"><div class="trow-ico"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="trow-name">Volvo FH500 #03</div><div class="trow-sub">STAS зерновоз · Чорний · 2020</div></div><div class="trow-status">Готовий</div></div>
     </div>
   </div>
 </section>
 
-<section class="services" id="services">
-  <div class="section-tag">Послуги</div>
-  <h2 class="section-title">Що ми перевозимо</h2>
-  <div class="divider"></div>
-  <p class="section-sub">Спеціалізуємось виключно на зернових культурах — знаємо специфіку цього вантажу краще за інших.</p>
-  <div class="services-grid">
-    <div class="service-card"><div class="service-num">01</div><div class="service-icon">🌾</div><h3>Пшениця та жито</h3><p>Перевезення продовольчої та фуражної пшениці, жита із необхідними умовами транспортування.</p></div>
-    <div class="service-card"><div class="service-num">02</div><div class="service-icon">🌽</div><h3>Кукурудза та соняшник</h3><p>Транспортування кукурудзи, соняшникового насіння та олійних культур у комерційних об'ємах.</p></div>
-    <div class="service-card"><div class="service-num">03</div><div class="service-icon">🫘</div><h3>Соя та ріпак</h3><p>Перевезення сої та ріпаку з дотриманням вимог до вологості та запобіганням забрудненню.</p></div>
-    <div class="service-card"><div class="service-num">04</div><div class="service-icon">🏭</div><h3>Елеватор → Порт</h3><p>Логістика від елеватора до порту або переробного підприємства з координацією на маршруті.</p></div>
-    <div class="service-card"><div class="service-num">05</div><div class="service-icon">📋</div><h3>Документальний супровід</h3><p>Повний пакет документів: накладні, сертифікати якості, ветеринарні довідки за потреби.</p></div>
-    <div class="service-card"><div class="service-num">06</div><div class="service-icon">🔄</div><h3>Регулярні маршрути</h3><p>Договори на регулярні рейси. Пріоритетний запис та фіксовані тарифи для постійних клієнтів.</p></div>
+<!-- SERVICES -->
+<section class="sec srv-sec" id="services">
+  <div class="stag">Послуги</div>
+  <div class="stitle">Що ми перевозимо</div>
+  <div class="sdiv"></div>
+  <p class="ssub">Спеціалізуємось виключно на зернових і олійних культурах — знаємо специфіку цього вантажу.</p>
+  <div class="srv-grid">
+    <div class="scard"><div class="snum">01</div>
+      <img class="scard-icon" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f33e.svg" alt="">
+      <div class="scard-t">Пшениця та жито</div><div class="scard-c">Продовольча і фуражна пшениця, жито. Контроль вологості, чистота кузова, точні умови.</div></div>
+    <div class="scard"><div class="snum">02</div>
+      <img class="scard-icon" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f33d.svg" alt="">
+      <div class="scard-t">Кукурудза та соняшник</div><div class="scard-c">Кукурудза та соняшникове насіння в комерційних об'ємах. Герметичні кузови без втрат.</div></div>
+    <div class="scard"><div class="snum">03</div>
+      <img class="scard-icon" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1fad8.svg" alt="">
+      <div class="scard-t">Соя та ріпак</div><div class="scard-c">Соя та ріпак з дотриманням вологісного режиму, без змішування.</div></div>
+    <div class="scard"><div class="snum">04</div>
+      <img class="scard-icon" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f3ed.svg" alt="">
+      <div class="scard-t">Елеватор → Порт</div><div class="scard-c">Логістика від елеватора до портів або переробних заводів з диспетчерським контролем.</div></div>
+    <div class="scard"><div class="snum">05</div>
+      <img class="scard-icon" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4cb.svg" alt="">
+      <div class="scard-t">Документальний супровід</div><div class="scard-c">ТТН, сертифікати якості, ветеринарні посвідчення. Повний пакет для кожного рейсу.</div></div>
+    <div class="scard"><div class="snum">06</div>
+      <img class="scard-icon" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f504.svg" alt="">
+      <div class="scard-t">Регулярні маршрути</div><div class="scard-c">Договори на постійні рейси. Пріоритетна постановка, фіксовані тарифи для партнерів.</div></div>
   </div>
 </section>
 
-<section class="coverage" id="coverage">
-  <div class="section-tag">Зона покриття</div>
-  <h2 class="section-title">Географія роботи</h2>
-  <div class="divider"></div>
-  <div class="coverage-inner">
-    <div class="map-container">
-      <svg width="100%" height="100%" viewBox="0 0 500 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="500" height="360" fill="#141414"/>
-        <path d="M60,80 L120,60 L180,55 L240,50 L310,52 L380,60 L440,80 L460,110 L450,150 L440,180 L430,210 L410,240 L390,260 L360,280 L330,290 L300,300 L270,295 L240,290 L210,300 L180,295 L150,280 L130,260 L100,250 L80,230 L65,200 L55,170 L50,140 L55,110 Z" fill="rgba(0,191,255,.05)" stroke="rgba(0,191,255,.3)" stroke-width="1.5"/>
-        <line x1="110" y1="230" x2="255" y2="140" stroke="rgba(0,191,255,.4)" stroke-width="1" stroke-dasharray="6 4"/>
-        <line x1="110" y1="230" x2="370" y2="155" stroke="rgba(0,191,255,.3)" stroke-width="1" stroke-dasharray="6 4"/>
-        <line x1="110" y1="230" x2="295" y2="268" stroke="rgba(0,191,255,.3)" stroke-width="1" stroke-dasharray="6 4"/>
-        <line x1="110" y1="230" x2="360" y2="205" stroke="rgba(0,191,255,.25)" stroke-width="1" stroke-dasharray="4 4"/>
-        <circle cx="110" cy="230" r="11" fill="rgba(0,191,255,.12)" stroke="rgba(0,191,255,.6)" stroke-width="1.5"/>
-        <circle cx="110" cy="230" r="5" fill="#00BFFF"/>
-        <text x="127" y="226" fill="#00BFFF" font-family="Rajdhani,sans-serif" font-size="12" font-weight="700">МУКАЧЕВО</text>
-        <text x="127" y="240" fill="rgba(0,191,255,.6)" font-family="Rajdhani,sans-serif" font-size="10">БАЗА</text>
-        <circle cx="255" cy="140" r="5" fill="rgba(0,191,255,.5)" stroke="rgba(0,191,255,.8)" stroke-width="1"/>
-        <text x="264" y="144" fill="#b0b0b0" font-family="Rajdhani,sans-serif" font-size="11">Київ</text>
-        <circle cx="145" cy="185" r="4" fill="rgba(0,191,255,.4)" stroke="rgba(0,191,255,.7)" stroke-width="1"/>
-        <text x="153" y="189" fill="#b0b0b0" font-family="Rajdhani,sans-serif" font-size="11">Львів</text>
-        <circle cx="295" cy="268" r="4" fill="rgba(0,191,255,.4)" stroke="rgba(0,191,255,.7)" stroke-width="1"/>
-        <text x="303" y="272" fill="#b0b0b0" font-family="Rajdhani,sans-serif" font-size="11">Одеса</text>
-        <circle cx="370" cy="155" r="4" fill="rgba(0,191,255,.4)" stroke="rgba(0,191,255,.7)" stroke-width="1"/>
-        <text x="330" y="149" fill="#b0b0b0" font-family="Rajdhani,sans-serif" font-size="11">Харків</text>
-        <circle cx="360" cy="205" r="4" fill="rgba(0,191,255,.4)" stroke="rgba(0,191,255,.7)" stroke-width="1"/>
-        <text x="368" y="209" fill="#b0b0b0" font-family="Rajdhani,sans-serif" font-size="11">Дніпро</text>
-        <text x="18" y="345" fill="rgba(0,191,255,.35)" font-family="Rajdhani,sans-serif" font-size="10" letter-spacing="1">● БАЗА &nbsp;&nbsp; ○ НАПРЯМКИ</text>
+<!-- COVERAGE -->
+<section class="sec cov-sec" id="coverage">
+  <div class="stag">Зона покриття</div>
+  <div class="stitle">Географія роботи</div>
+  <div class="sdiv"></div>
+  <div class="cov-grid">
+    <div class="map-box">
+      <svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <rect width="560" height="420" fill="#0c0c0f"/>
+        <defs><pattern id="pg" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0L0 0 0 24" fill="none" stroke="rgba(0,212,255,0.045)" stroke-width="0.5"/></pattern></defs>
+        <rect width="560" height="420" fill="url(#pg)"/>
+        <path d="M72,95 L132,68 L196,62 L258,56 L332,58 L408,68 L465,88 L492,116 L484,156 L474,190 L462,224 L444,258 L422,282 L394,302 L362,316 L330,322 L298,316 L267,310 L234,318 L202,314 L170,300 L147,278 L120,266 L97,246 L80,220 L65,190 L59,158 L63,126 Z"
+          fill="rgba(0,212,255,0.038)" stroke="rgba(0,212,255,0.2)" stroke-width="1.2" stroke-linejoin="round"/>
+        <line x1="126" y1="244" x2="282" y2="162" stroke="rgba(0,212,255,0.4)" stroke-width="1" stroke-dasharray="7 5"/>
+        <line x1="126" y1="244" x2="402" y2="175" stroke="rgba(0,212,255,0.28)" stroke-width="1" stroke-dasharray="7 5"/>
+        <line x1="126" y1="244" x2="312" y2="298" stroke="rgba(0,212,255,0.28)" stroke-width="1" stroke-dasharray="7 5"/>
+        <line x1="126" y1="244" x2="388" y2="218" stroke="rgba(0,212,255,0.22)" stroke-width="1" stroke-dasharray="5 6"/>
+        <line x1="126" y1="244" x2="166" y2="192" stroke="rgba(0,212,255,0.32)" stroke-width="1" stroke-dasharray="5 5"/>
+        <circle cx="126" cy="244" r="14" fill="rgba(0,212,255,0.07)" stroke="rgba(0,212,255,0.5)" stroke-width="1.5"/>
+        <circle cx="126" cy="244" r="6" fill="#00D4FF"/>
+        <circle cx="126" cy="244" r="3" fill="#fff"/>
+        <text x="144" y="240" fill="#00D4FF" font-family="'Bebas Neue',sans-serif" font-size="14" letter-spacing="1.5">МУКАЧЕВО</text>
+        <text x="144" y="255" fill="rgba(0,212,255,0.5)" font-family="'Outfit',sans-serif" font-size="9" letter-spacing="2.5">БАЗА</text>
+        <circle cx="166" cy="192" r="4" fill="rgba(0,212,255,0.5)" stroke="rgba(0,212,255,0.7)" stroke-width="0.8"/>
+        <text x="175" y="196" fill="#666" font-family="'Outfit',sans-serif" font-size="11">Львів</text>
+        <circle cx="282" cy="162" r="5" fill="rgba(0,212,255,0.5)" stroke="rgba(0,212,255,0.7)" stroke-width="0.8"/>
+        <text x="292" y="166" fill="#666" font-family="'Outfit',sans-serif" font-size="11">Київ</text>
+        <circle cx="402" cy="175" r="4" fill="rgba(0,212,255,0.4)" stroke="rgba(0,212,255,0.6)" stroke-width="0.8"/>
+        <text x="360" y="169" fill="#666" font-family="'Outfit',sans-serif" font-size="11">Харків</text>
+        <circle cx="388" cy="218" r="4" fill="rgba(0,212,255,0.4)" stroke="rgba(0,212,255,0.6)" stroke-width="0.8"/>
+        <text x="396" y="222" fill="#666" font-family="'Outfit',sans-serif" font-size="11">Дніпро</text>
+        <circle cx="312" cy="298" r="4" fill="rgba(0,212,255,0.4)" stroke="rgba(0,212,255,0.6)" stroke-width="0.8"/>
+        <text x="320" y="302" fill="#666" font-family="'Outfit',sans-serif" font-size="11">Одеса</text>
+        <circle cx="22" cy="406" r="4" fill="#00D4FF"/>
+        <text x="32" y="410" fill="rgba(0,212,255,0.45)" font-family="'Outfit',sans-serif" font-size="9" letter-spacing="1.5">БАЗА</text>
+        <circle cx="86" cy="406" r="3" fill="none" stroke="rgba(0,212,255,0.45)" stroke-width="1"/>
+        <text x="95" y="410" fill="rgba(0,212,255,0.45)" font-family="'Outfit',sans-serif" font-size="9" letter-spacing="1.5">НАПРЯМКИ</text>
       </svg>
     </div>
-    <div>
-      <div class="coverage-item"><h4>База у Мукачеві</h4><p>Стратегічно розміщені на заході України — зручний доступ до Карпатського регіону та маршрутів у центр і схід країни.</p></div>
-      <div class="coverage-item"><h4>По всій Україні</h4><p>Здійснюємо рейси до елеваторів, портів та агропідприємств у всіх регіонах України — від Закарпаття до Одеси.</p></div>
-      <div class="route-list">
-        <div class="route-item"><div class="route-dot"></div><span><strong>Мукачево</strong> → Львів · Київ · Одеса</span></div>
-        <div class="route-item"><div class="route-dot"></div><span><strong>Мукачево</strong> → Харків · Дніпро</span></div>
-        <div class="route-item"><div class="route-dot"></div><span>Елеватори → Порти Чорного моря</span></div>
-        <div class="route-item"><div class="route-dot"></div><span>Індивідуальні маршрути за запитом</span></div>
+    <div class="cov-r">
+      <div class="cov-pt"><div class="cov-pt-t">База у Мукачеві</div><div class="cov-pt-c">Стратегічне розташування на заході України — прямий вихід на Карпатський регіон і ефективні маршрути до центру, півдня та сходу.</div></div>
+      <div class="cov-pt" style="margin-top:18px"><div class="cov-pt-t">По всій Україні</div><div class="cov-pt-c">Рейси до елеваторів, морських портів та агропереробних підприємств — від Закарпаття до Одеси.</div></div>
+      <div class="routes">
+        <div class="ritem"><span class="rdot"></span><span><strong style="color:#c8c8d8">Мукачево</strong> → Львів · Київ · Одеса</span></div>
+        <div class="ritem"><span class="rdot"></span><span><strong style="color:#c8c8d8">Мукачево</strong> → Харків · Дніпро</span></div>
+        <div class="ritem"><span class="rdot"></span><span>Елеватори → Порти Чорного моря</span></div>
+        <div class="ritem"><span class="rdot"></span><span>Індивідуальні маршрути за запитом</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="contact" id="contact">
-  <div class="section-tag">Контакти</div>
-  <h2 class="section-title">Залишити заявку</h2>
-  <div class="divider"></div>
-  <div class="contact-grid">
-    <div class="contact-info">
-      <p style="font-size:17px;color:var(--text2);font-weight:300;margin-bottom:4px">Готові обговорити ваше замовлення. Зв'яжіться з нами або заповніть форму.</p>
-      <div class="contact-item">
-        <div class="contact-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-        <div class="contact-item-text"><h4>Адреса</h4><p>Мукачево, Закарпатська область, Україна</p></div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 012 .9h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
-        <div class="contact-item-text"><h4>Телефон</h4><p>+38 (0XX) XXX-XX-XX</p></div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-        <div class="contact-item-text"><h4>Email</h4><p>info@speedex.ua</p></div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-        <div class="contact-item-text"><h4>Режим роботи</h4><p>Пн–Пт: 08:00–18:00 · Сб: 09:00–14:00</p></div>
-      </div>
+<!-- CONTACT -->
+<section class="sec con-sec" id="contact">
+  <div class="stag">Контакти</div>
+  <div class="stitle">Залишити заявку</div>
+  <div class="sdiv"></div>
+  <div class="con-grid">
+    <div>
+      <p class="con-intro">Готові обговорити ваше замовлення. Зв'яжіться зручним способом або заповніть форму.</p>
+      <div class="citem"><div class="cico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="clabel">Адреса</div><div class="cval">Мукачево, Закарпатська обл., Україна</div></div></div>
+      <div class="citem"><div class="cico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 012 .9h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div><div><div class="clabel">Телефон</div><div class="cval">+38 (0XX) XXX-XX-XX</div></div></div>
+      <div class="citem"><div class="cico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="clabel">Email</div><div class="cval">info@speedex.ua</div></div></div>
+      <div class="citem"><div class="cico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="clabel">Режим роботи</div><div class="cval">Пн–Пт: 08:00–18:00 · Сб: 09:00–14:00</div></div></div>
     </div>
     <div>
-      <div class="form-row">
-        <div class="form-group"><label>Ім'я</label><input type="text" placeholder="Ваше ім'я"></div>
-        <div class="form-group"><label>Телефон</label><input type="tel" placeholder="+38 (0XX) XXX-XX-XX"></div>
+      <div class="fgrid">
+        <div class="field"><label>Ім'я</label><input type="text" placeholder="Ваше ім'я"></div>
+        <div class="field"><label>Телефон</label><input type="tel" placeholder="+38 (0XX) XXX-XX-XX"></div>
+        <div class="field full"><label>Компанія / Підприємство</label><input type="text" placeholder="Назва підприємства"></div>
+        <div class="field"><label>Культура</label><select><option>Пшениця</option><option>Кукурудза</option><option>Соняшник</option><option>Соя</option><option>Ріпак</option><option>Жито</option><option>Інше</option></select></div>
+        <div class="field"><label>Обсяг (тонн)</label><input type="number" placeholder="напр. 60"></div>
+        <div class="field full"><label>Маршрут та деталі</label><textarea placeholder="Звідки → Куди, дата, особливі вимоги..."></textarea></div>
       </div>
-      <div class="form-group"><label>Компанія / Підприємство</label><input type="text" placeholder="Назва вашого підприємства"></div>
-      <div class="form-row">
-        <div class="form-group"><label>Культура</label><select><option>Пшениця</option><option>Кукурудза</option><option>Соняшник</option><option>Соя</option><option>Ріпак</option><option>Інше</option></select></div>
-        <div class="form-group"><label>Обсяг (тонн)</label><input type="number" placeholder="напр. 60"></div>
-      </div>
-      <div class="form-group"><label>Маршрут та додаткова інформація</label><textarea placeholder="Звідки → Куди, дата завантаження, особливі вимоги..."></textarea></div>
-      <button class="submit-btn">Надіслати заявку →</button>
+      <button class="sbtn">Надіслати заявку →</button>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="footer-brand">Speed<span>EX</span> Transportation</div>
-  <div class="footer-copy">© 2025 SpeedEX Transportation. Мукачево, Україна.</div>
-  <div class="footer-links"><a href="#about">Про нас</a><a href="#services">Послуги</a><a href="#contact">Контакти</a></div>
+  <div class="flogo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAAyjklEQVR4nJW9+7NuyVke9rxv91rfbV/OOaOZkaM7SHhCYsUajBNFF4hSSAihsSUhFSYGHCop/wkpV1zlX0g5ViCCgNDIWIayAOOyQTYWlsHyBYMVwIADtpBkdPFIGjEz58zZZ+/93Vf3++aHvny9eq1vS14lnVl7rb4+/fbzXrp7fXR6ekpEAADkG1Ut/ywvIgpvmVlEwp8hZX5VJg6lDYu64VVV0bEEowWGMpm5zHuslvB82P4bch0rqixntNlclXJDT8LbnCbf5NJFRFXL5+FPIgIIYFUqS8spQ8ZhE4moGvuyYznBsOciUubKLbm5g8O2HevssSaVVeQSolxWrcwvKvEcVFkP4LDbubf97LGSqokZuGGjbxDGsoTR+wqO3Knq4TBllf6YFGMA6GhiVeWcqKomT6tCKlHcCFFPAI+RQzU3Aaj2+jZsaNWY0a6WI/FVEw9lokKqbEPVklHUbrgfnTdExKogYmYDgKiWqWGjRQQgIhN4YAjQcWERVQF6wz468SudMez8KIhV3mPoVGM8Cv0xfqgA+apVlwNsiQLcOuSKoZLslxXu9diQ9BuqSZB7/RwtuSytbFi4PyZiN0BcFf61cBEKpTqU0NzmMs0Ng3SgjpAxoDCcUGW5pSSW/S+rH0IwBEgLaioTV4OdExzTJRibFqOzCmNThIprFMdh3qprwxk2rJqI6OzsXBWhkGE2jAPHxdtxjVzVnQfm2LyrOjM6S46Vf6y1X+OVG1ZiV7V22OZj0+vYxYASBfb8mhpKRIACCkiQyCrBcEhL+NAnjVFJvIG+R6X+2Kuv/aoaM4oyjkwO9KcXBrIfrmDYEw0szdEOVBwdkvQ13ng3KjrK6assx5pRNX1UzGlguo32f/inqgZLtOrpaGnldQCRuSxtlFU4j15OPcT0axGWY2ptlI5u6PlQuNCHeFSIcofL3g6F7hiVV1WXhZfTsbrKujAmmmVRNvwnONOjXfqqlw4Mg9GMleDrQIWO9q2sYghKiebNDa5kaBR3DIZZC4obm9PxCujdPE48lKAb5imOSLcWmqEa/JygvIagDzGqhqEkn5ulIWcsXdNhF0azjDJD1YZhrooYRweDjzW3alZFQzdU81WvHPHJecOTamBuKLOUmiHhlGIYrmpSH+tj2aRR8apEsMxVNnU0AZelV50pb0rpyK2vujFa67GrrHF0Fh8rcDi7R3s4Ckr1sKoCRwYspw8gVCxUYoK+XJfg8CgVDJs4nPXH+n+DHN3Qz2FpesRQze0Zvi37MgS9/PPYAFRxxKrZ1YQ7httwjImIj4lk+eeQc2+4yiGphv1mbq1KuCFNrqIKh5b9HCWiYe+qRlaKYShJuW0VGqMTrhRNHm3TUFKOQTwU/LIRQ4jLbtwA5c0jMWxhBW4eiaq0Co6yF2V15WhV3S+ldXQYqv7m0eIqz+goDVtTwjpEoernsKHV82PT/GaqwWAgb8DxGAXdUGwpvFXhZXe0uILJMColB/Nu2JRjIN6cYLQ16GNxbHSJaOikoS/gOcuQmqrJPordsNnDXIMSFBhxf8qW5Iz5YdUFW1Z/DMQ8GKogYsRYR6/bZSvLooazL9dV1agD/VbUO6KaKlyG2bWwiwQaQpNVllAgM6VlNgq9648rpedSBtTKWsp+Vf5LeMVVuqpvfcoLKNdFV8JS5j1Uw7UdOTqBjlHBsG/Hng9f9R5S9Sp3MAM6YhEGkyHAPYD10HiMiV2+DvHo4UTuP4wtO9bDYzWVFFY+rLqU7sdJtsw1vMq0JQ+UkylLc19EUNWbExSjHgWc4lUp/NqAGXJLuMrAfw+CI8QnZdE5YxDYaoKHXKNMXT1JacL8HbcHeqgdyITQX6/oY9SvTkEaZCXIJoiYyADUX6RWjQZ1r0lhSiu44J9QGwMU4sw0doXEtmxZiUt5n5zm8ESpWJYtqXYUSj1umZTtKOamAGCueTlX0Y9gUOrwiM7oTSzJux7KsQzFlgmp5NVqtEJaAHSYeSZprNzT8d0DNbUX3T7cjOYsO3NDgmNX9baYScjTMz2pfYq+UJdlhv/FV6U7k/KOGiRlG8YSlLOkR6QxfV9oags4/NkL4FYwaeF6jWauMC20B9ERS+sYvuGvPL5ZLmhg2JWVhmozuKooZ3olLokHaisro9tvG2l6FRMUVBBrCfcB+MRIZe2luNhRIG6kxdreGoJYZRkllvJhuiS1kpmjORUMgypxUbsURcX+J+uoipHmVyNKVZP9kad/7y1AVcieuU9YUBAhEymF2ok4rxHWVleW4huYdxTl6sqFlDphtIelMkQ0uQ4GJcZGfVhdSDxaUZ/rkVtVJsh/9wq/wcQs21dkTP9mWT/YJyMcnUPPw+lfojastypkOOWPsXb/1YHENNm25ajn6VKWFu6DqVAQxUgj6zZkCRs2q6+Eco3BxBrpS/2k92etWKv8w8Ev4RuQYH1VSmxI7lXK9FxUfTZycl2lIumVcGgGsnCLkhaMmVNWzNuT/f7/SiEtC6koNEwlTQKSGJ9Vs7dZAF31WY/MmorBhxRcQkaHftejmPswfBL+5TFPN6esZ9VB3Kh3MSu0LLZgYZSlJSaodXs1gXJe6lc0hAgD8eIKzVFKKlEbjnB1lQlGeWZYwpAEFD3iHranpG8AGn1oiBRypxoQqdIfqzfHCTDAKzo6GQHqJaNBrkRTh9GyN8/6SnhHW1kOdZV47Mq+lmAgX7m9ICCYEABDo+7mZE6Bk4oHERK2DAAEKdscYSIKJvSRzt4AMRFJAFODbUEAJChVBWnPKy05CpF/VFSJqDbvKuCGE61HamMbjo4RRS4DMRJ2eB4WkGIfDmqJotLmVEVpCKVUyf7jg6012CMw2sfhw/FeR30cDWUNsy3xEAAQJy+GqE+nqhpYBooRoIdarso/TFZ2oJL9AYXFG5EYTmTmtm2bprHWGmPYGDZMRN6Ld9LtO+f2Xbf33qtXYmZmDmEzAjLDpPbmZlTz7OY+loHNqtca9WKYE2FU05gSabDklFihFAxqzcwSRARQEOzosI/qtwrNfk/owGZFsjIXM4dYDaDMPJnOppPpZDppWstExhgiTh00papRVRFxXbder1er1Xa33e07YwwzE5nAziHjDVbNsFWazWdVJtJIEWAwBdIngEMfOVmZIVduZ6qUIBR5gkqlEptBAOjk5HQ46hUnlO0eKq4MNICBP9ZT6wDadjKfL6bTqbFpjCl63goYZoAIJpv6EXhjrLXWGADOuavr64uLi9VqxczGmMraGyqP7NSNtl+DFcYsBKgSQhuQ3GyKBI00H4nQY+Yc3BNWFfEoqONQxenpaQ3zgHNrKRi4D4jBQwWE+uNGROI9iCaTycnJom2nRCwiomrYEBMoEkhhPPUkOo9WSGatbZqGiK6uru7evXt5eZnhrjA91qP0JEIkiW0D7WrQtABHNBmkCiViSaoCZEImYgaTX69U1Uxn2O9IDxsWKqDPEkY1P6DgEFUN593Q9/rS28xrhyyh2wqdTKcn85O2nRDBi8Z0lOQDRGFNMzSImdMmCGNMqCIvembomTnQ+nK5fPrpp1fLpbUWBQ2O8VvvUuag6FL7s6GCcOKEicOfyia2mRE3aBATLBqWzVqu1+axb5g/9MLdJ/99t7tkCeLfm2SqSicnZ6kdI7O+kuihgBzrRkDZWntydjqdTqDknTCbbC8wAxTozySaPxgY5SaxUpw1rTTnsZxOp9bau88996UvfznUONywWTaYkiaRWACXEsbEQgJiBMANK0HBICYCE4ENTMO22bm9WW7NS1786F/+X6zOvvRjP4S7Txs1ne5ZAEiW6Ch5GWhVP2S3UQQrqcHYxBSR+Xx+enoKJlFhGCiYOfcpAA0wEUNDpL/nb2Uoy/vyYUacmWeLRdd1n/vcZ5dX19ZaJAt62OzUVJJsWlTGFZEyMUwwKkAA2xAUYrbatkrkN5uTF7749l94z9n//D2rX/m1L/+V/003lwDUe1KwQvWwtz8DfZpg7SFV0vFXxb1IEEI5enp2MpvNvfcgMDM0TLxSvpSZkrlCZVcrmc33KDgkvw1PPLSdTGaT6Re/+NQzf/xMxBpRaUVlptHeSpTMhwQJfwXBECgBzSREZBoL0kmjbP1q3zz6Jx5659tvf993Tx956Cs//BN3f+j/5kWr3tNuK/CkgEhJHRHJk5OTovMjOGLA1EPjr7gnIj4/P7OtKQmd2UAp2L4x+hXkmQ+QoZCsXHsOlWWgkeyQUG+YJWQYgDHm5OTk2Wef/cLnPt9YC0DyYg1x4QkVFRBJstiIWQJnGyawEsOwGmtM6xsr230zO73znd955/u/273yJc12/9xf+ev3fvEXeE5mtxO3h/cqHaAsI77+uNWBvhk/KtQVD6ZhsOfn58awoLSooEqGbakny86OYl2lyciWb2PzADLMSaOenJ4+uH//jz7zH421SkgeR9SrmltLQSNDCaQmrNCysUosRGQMiGEbaqx2Tml6542vf8H/+v3da76RgebzX/zS//5/PPid355b0u3aiSPnWEXhVYQVpTjHLhwDuoQPR+S9TBiE/fzWLcNGVZVKQxiqROCw5Fru8aiIAoNob0azzJVHnZhUwRycDBCxtUZEb52fX148+NSnPmXa5uBEp/0G8d/MzkQEo8zKYDYwBmTIGGkn5FWczh5/zSN/6fsWb3rdtWJi4X7z3z39V3/QPf1UY+A3W/U7EcdeSETgCQqJKzI9gDJ1VGiWIjw0pSuYRYmIbt26ZYzxIoFHMyeWAKGQ2eHDG8ZgKOnEFE1FZiQaCV4lgFu3bt27d+8zn/nMZDJJ/joUAFOKDSnYgJiYAKNsYJiY1DTUToXYbDrzylc+/Be/5/SJtyxnjay6yaLZfeSXv/J/vk83K6sOm7X6DuIhTsVDAQgrNIVuDm4LUqyjwq4m8j57jMm4np2dh9nN+TmNj0pVSCnjVQiiakxJVhTCYmFpceCkMPPV1dWjjz663+2e+uIX27b1wEF+OQs1KxslBhtmhm1gG7Ls9trcfuih7//z0+99Bz90+3K5bTdoW7784Q8+9+EPt6SkTjYb8g7qVTxEwiICUni26nKMdYx2shTnOlevV+S9Pz07a9rGO5/sX6QQgephbQmjsZvqeYV7SCYaAg+gw14WZWIRKc58RAGKrA1cXV299GUvW202zz//vGlbomD1mTAvlKFgMgZsDRvfttpYt/e2Pbvz9m87/4vvxqte5neqD7bN+RT3Lu794Pse/POPNw1Lt8ZuBxUVDxWoUIh9KwTJG+xFBQiAVQ2OUIxrJzobIeURcSb2Xqaz+WTaet8R590twbfylDYBVeGIEkcUolrJLFKblAlxl1ThdhKoF0gKWYWyeypyvV5/3atedb1aefHMRkBMxhMJMRsQLNiiaWXSihN4c/7Gb334+/6C/rd/Sh3c9R4qfGtqP/nZr/y1v77+o083E6ObJXVb9QLnoKpxxUwRdiqNxThD22xJkcPOZ2SH0BNBVJl5Pp9771F4dFWigMwNljiSII9oBVUZkEZuashSTRRVhQgbA6DrunYyeeWrXvWHn/pDblpS8sQwlgyDjZqW2pZAO2fO/ss/eecHvtf+D693jP1114p6S9PFVD/+iS+890fp+WdbQ7JeottDhMQHcSZAxWu4ORI7DH23h+kWFyxqA24Ul3DrvT87u1UUV7ljtTlZITvUtOgPMCXDIBDFKMpZhQAgKCWPRkSMMQqsVqtbt2498ugLn7t3v2knRETMaixN5jDG75x9ycte+p53t+96qzudbZZ7K2KIXWsXDa8+9Pee+dDPors26rFek9vBOYhXCIkQVFTLvSWlKFS425SOiOrOH5vsIY1zbjKZtm2jqgQTDNQ8tYP/WVY5ZN7hsFMZgydIXAQFFKKSv+IUjGKNG2XCIgABpGAiViUwKZEAgDLIeffSl7384nqjxqq12lhrJ/tOzemtR9/xbdPvew9e/Ohu5eR626rtFDxrZpvtc3/jyctf+hg1zu62st+Q7+C9ilcRUp86K4G0KpE82A4R3sMKy8EGqMAtzZQK8fl8HgL56Ju3JZSVsj3oN5GSKyqJDo3TfkCxSKwASYisER14gykG3hXEUIKxDbP543v3n39whclMm8ZYsxdStOff9rrb3/s/uVd/w36jeLCnhgyavXR8Pp089czTP/jDu9/9PWtFV9faOfEdewfvASUIqULCYkqwMqJXVIITZ1vUIsWWsOHErwenEE/v3WJxYozxfiRUVrlwZQklrNnAKBm5jKRVpghRLhCAMrNEqQcRwioJMxGgRGyapmmWq+Wzz9272rn25MQu5lDaiZ79V990+pfejde/diuEi61aY6xRUS/ank/Nb//+U+/9se6pzzZWsVmj23nvjffkO1GFCokgxJxVAA0RE4Vq8lCy8i8El+xAZqn4pEpPfrMwelE27XQ6F/Ggg4NbVpAz5voq+a1YRVSJw17PtJ4fWDc5K6qa3OgcyaaYojCQBbDGNrZZbbZfevor1+u1Tiaz23eomTgn05e94uH3vLN521v8bLJf7gxIrWWoUy9E85Nm85Ffff7HPijrB412ulob58R1BkLiVQUikLQ0CFBfMHK/Ir+hsKzLMyylfGUcxiQc3vvT0wXy8ITVSqUyfQUojrTpMOwxuNOz0CkLe5yDyfwMQXqA+CDPwctvbdt1/plnnrlYLtG09tajZtJ2Ivb01p0nvnPxXe/cP3p7tfS83DIbBVi1U982kxnLxY9/6PrnPsLYm/0O2xX5zjtH4gmq0cwI2y5VSccmP5B9AiDhk/Z1lDM6yzkOO2gTvAkFL94wt20rIgGKFIUc5+hR1VdyC3KVPUcpUD9nFa0HnztGKsIyUgSaqGkm3usf3713//JKmO3ZLTM/hXe+nd16w7cuvuc9/rFXrDcdHuzJkkmfkXJezGLaPri49zd+Yv0v/hWmHpst7TbqOogn8fBeSSFCoqqaXCMc1sIHMjT6px17F23stO0+2VsAETnvFouTYoJQAmqEzYdyXcqr5JV8Ju0JOIgYFDZ05XAHJ1MPYT9C5BmwtY0Q37t4cP/+gx1hcrpoZiegBmYyf/yb59/9XfbPfvNO4B/sDasasvEchOwF85Mpfeo//vF7f7T79Ge4BZZL+J2IV+9YBCIhhE+ipNErUQlhBtW+25FFqqcMkzNoh2oqy5RqvidFsLGUiCftJHqAQdVqFLKhWYLieEuFtRxCOyrhtr95IYAbh5JYkyAbDgtLRABZw2Svrtf3Li42XWcXp/P5wjXWu7b9uq+7/d3v4v/x9btmLtc7sTCGFYTwyT4RgpmdNu7jv3b3R56ki2fBItsNdTt4p+JZBeJVBCKEbFioQkE98s03R9yFKIUWY3O8j0v6i8l1rmkaNlzuoS50a5VhtLTe+KcFjjIj50fJVIOSptVcDsYyG2uY15vd3ft3V7udmc3bszu2nXgV+9BLTt/+1unb39zdeXi73Gu3ZcMMksBEBHUObTNtzfqnfv7+3/l59mtVz+uV+h1cChKJF+9Jw8pBEcpI+0Iru6KM3afOgIqTOPVOpQQ3ytEI0zQUPZlMKkCP4ViZfWELT6kug5eRxqOkbFIiJlbSwMUKYsNKpESw1hq72+3v37+4Xq+4mbS3b9NsBrU6PT990xun3/VOefnLrjedvVyRJQv2QV+KqCFx3s6ns+Xq/g/95PU//Zg1nrYr2u8oLpF4+CjLpJJmtQYAkn3Qk6vRzgJh8kSdpyp2CBOypFE2QoSIVBSgpmnK0SvrqHy/eoqA0gkEJPkMK569UweqIAMQafBGOIpwMAObphWnz96/e3W9FmOb01tYnFhqHTfTx7/p5N3vkMcf3+3JX62ZSNgwyJNyMHqZaC/mfNY+9aW7733/6vd/rzWeltfe79mJOA/1UA/xQaaCkQuAoAKBhmVE1cLjGJpShTLPlxAVHD3AGj1NqOrFt+2Emb3vrZdjjBwK8eztatVYqBL39DAFaaV8Q8REzCAGjDJZa0Xp4uLq4sGVEtnFaTtfeGtUjXnlN5698zvM696wb2b76+uG2BJLEhMChMEqcIzb0+a3/r8v/8j7+cufb1mwutb9jkRUHCRA7KEK0YGLHJRWVEcVUYSeDtgj60ag5OgxlIOKQ7RzRa21lQYYG8wDpgdfM7Qg3gBZzRIBxEwKSBJ0ohisIJCSYWOJcLVc3r+67DzsfG5nc560vjP29ovmb3+zfdt3dOe33XLrZWXJhh2+WcdSiFsTT04n+ov/5Ct/82+bzaV2O92u1O1YPHlVcSoK9aQa9vodfIsYsuj1uprQfRNWDy5IsXg4spu0j3Iwlo2IqMDagyc5NI0zpOVzybvo4v6jYESEJbsowwoChUWl5PIRK8DGsLGb9ebi8sHWuUk7my4WmM6U2M1unX7bG+27/rx/0Ss26zUul2wtYFSIiJQ1x9Wd89w0rdHNB/7W9d//iMHOra7PWrN1e3GdqsAL4pYXgQRiCxZGiM8hbEaJc7Ef+aGkzdLMDrtF0l6kQin1gK7shzxcQSEwU5Bo7fmQWV4H1JHc86rAqg1K0LD3I6xMU9gkxKZp9l13dffucrOmybQ9uY3FXIiVZvNX/+mT73pH95rX7PZCVw/YqJg2GGB5lZIUChXftYu5vbq4et8Ht7/xzwyTXK3uLJqXvvDRP/rMlXcunlrWYCZr1PiJ7jIFlBbYUPUVJnJ6WIARXh1ThodkIZOIGGtL9Ot0xZNk2x3W9g9GemL9nCyYH5qkmIibttl3/vLu8+v1Wqxtzs95MtV2Ro7ty14+e+e7zBvesDStXC7ZgNh6OmxzUo3TQyAQmZye0ue/8OCH3rf99L9nC7l8cPtk/oJbZ912ObG88V08MSjBcotWcmxpeDKGTg1alPHDg9A9kRjoRbnj/6CUDjmitw6QiLRNU0F81DpGpHWifEr9QNYSjfK0bT7t1iYCG6uCB89fX66vhJhPz9p2qtOpiPLp7flbvsO+9W2bh+7Q1VrRwRLBZKe0bJKKgNGcnOgn/t+L/+cn5N6XLbnucvnw2clDZ/Nuu6GmaRqjXggcom5hAqimAx1ZLrJq68tvr8ZDTCPlk6ja05/So46BnAZ/MJZrm6YcD1RJB/5ONeyHP4OC5djMwOHGWBAtl5urq2uvamaz6XQh0wlgYE4Wr3tt+4537l7+itWmMxfXxIAJe/dUIGnfPeJwiojhxXS6/4VfvPipn2l313CdW14/cuv0znzmd1tShee2aShsDRAJhlDyquuwXNW18Y4noUwc0vPEKEj0ET1GUYFG3/PImt7YCB2oQ0tRDvybdo1GDUnMltlst5vrq+uNFzudNO2EZvPOWFY7eezVsyfe4R9/zUapu3xgGytsOPk+muJNACgc9/Pi28kCbvvj71/+8kctnOt2urp+we3T8/m02y6z9WMCnSevTCUB3Eeyj7L02PeI0zv6fNS8i04mEYXwS6g7ryQNG5EfSmZdsCKpJtXIwsUgBrNO2ez2u+ur5a5z3LZ2vmhsK20jyu3DL50+8efw+jeumqlbbw3Dmpa9CktoGQmUSUWI2DCpgThHi5PFxfOrH/nR69/9rdbAr5e0Wz9ya3Eybdx+SwC8J+IckhUVqI8kVxydq+Q3WARBc0djKXphmqbBAeWykAyRrV6E28CqaQAprOFzPyRSzpF8X3qgVOy5CivZChCb6GE31jm/vHiw3e1g7WR+iskMjfXKujiZfcubm7f+ue6RF3bLldmt2FpVVhUPMBhp50ZsLLQjMTvBrbPmC3909d7/q/v85xoLLK+x273gzu1Zw263Cxv54+keESZigoTlEtJkAw0VVSEbBE2ylGQxY1WzZfVnjzpS6iiVqSOpyvRouKEU0UbXHBXMq7RpqSnYy0ogto2oXj64Wq23bKydL7RpaDJxhgy1k1d/c/vOd+nXf+PKrejB82wbZ4wRUUAoVX04YEAEEvVmZ8ytU/sb//ryA0+6i2cMCV0vybkX3j6fGNL9HoBAGUoIMTxhUoKSSGx6sURZAVLcpERHFFWVt/xzZEtYmFJVZsrG03g7wndpAlFytDgQTGIwMRGLAtYQ2/V6db289sTtZEaThtopLDnPzUteOX3i3fxnXrshket7ZKZkWlVhqHDaQUMEYkgsFyIKIbL2rNWP/IPLD/8sb1et3+l2o14funU+tezcnhQUQm9Eop5IDHF0AjV+TSFbo6U4Z2UTOSMYJITk/h0QGLXHSvYYBBySpdIDGkD/gxUHuzh70vEJa/QaAm8wDIkIk2Frt5vNavnAibdN20znftaYpvHOmJNHFt/+Fn3Tt+9nC79ZERs2LVSCMxO21FIoLWJhABBIvPhmckK6+8Df2nzso0TOuzU2KwM8/NDtBtrtd2mNIG7XCjgkD+4ATJahEWMprWBGKk6EXOJ7zAyrJboaih7IaTBz/sGB3sKVUqHwlklVlZSZ2Rjn3PLB5Xa3Ne2kWSyomfrp1IgQn02/5bX229++f9ErZLP0qyUZQxL1O2fjVBSIe8k1RxO90Gx6ury/+omf3P7OJxrey3an22ULevjOLSLnO88AvBKFb64cWD2UX2FRYYSBYNaOQv9mFOUeR5evS21bWuBlgkOyKLbmMDjMmt0/ZmYWL8vl9Xa7hzV2sbDNRKczMq0B+Bv+m+l3POH/1DetxPPlhVhLCiMQk46oquJgI5IXCfEnBUT89GRhv/ifrn78Sfn8f7BW/WrD22Vj+c7pKbwT9QQW9UwkqojnUYKZIGDjNZ7nyafNhtJWOCs9b2U0cfW2wrrH0cOJk0sQ8UPGCFZfHgQ2Jp/AYWaFLpfXm+2WYJvpnBoma9HMRMjeeaR589vcG96wt2fd9TVbAzakCiZh5KmqcfEs6vnQRFY4cZPzM/2d314++UG9/zQgstzKdt1Yc+f8jMWLeBIQBCRRfyl5VRPDeYRClnvcWjiDYZhz4tCeUV+sFMTK8MivDhxdqruy4uIU/AgTUTqexyFoQBQOB27W69V6rQTbTokttROdWPXs5mdn3/xaeesTm4f/C7paO37e8kREObh3CsQVfYSTRBQ2/3qBNQyC9x52Mj/BP/5Hq7/7Yd6uvXdmv5f9ZmbNnfMT6bpI7UXggiQ5ognEEFUvgQ69kIF9FqZTqfTyqzpln6wroRyxoyujImuSrAwP2q//ATw2xhBt15vVeuVVbds0tiEzwaQliKd2+uo/c/KWt+2//hu7fUcPLoQbo40CJKLhrI4TArEJC+SxWE/UoPHqRbZkF6eGtj/z05uP/gLIS7e1nXP77bxtzk/m0nVJ+iKBpc/dBSe9t+bknCulKloBAzEKkc9RpVdlz3BXAxDubZl/VC0Ep0NUw/7MOKuDwORNM8TMptvv1+vV3jlummnTwFhtJmoNeW/+xNefvenbu8f/u7WZ+Iv7ZBu2BuLTYgrHU2NE6j3IMJOImPAxA1Fv9yLK8/Pp6mL9oSfXv/mbxJ53a+46v98vJu35yVycxLCBIu2AT10gMkmf5K5578P+vwgTQBSCHmnjJCRAn+JjIxDdgFslu0c/jHIYjVRI6X+XU4kNO+evr6/3+z1ZbqZTMhamoWaq6ml6Mvmz36qve9Pq9NRvNob3ZC1JOJsONUwcdq0xm3QkWARxm6gSSInE7ZvzO5Onn9q8/33uc59uAdlsyO1dtz+dT0/nM+/3FCx5KKMmQBWRcPZVD7O+BJooLnanDvZIdIhmpS1HRbjiYavF0cHhmCDtcQEQ5pqIkIkuiTEsosvr5Wa7Y+bJZILGqGnYTqAibOxjj9v//lvci77e7XZ0cW0mLRqCiJIHlI2BKrySCd+NEQ5bL4hUlAyDAPVefHN+p/2D377+m++X5541EN1v0O27/fZ0MT+ZTb3roEppyU0LZaqxB72AXOhO13W5ryF1wcWSch4kbGhRHIO7NAQP1DFUgP1hjDAHEcgDFRYBNsvVertVoGka0zQwBrZlIhVPj76offwN/rH/ekdG7z1P0xa20c4piIk9MYkTBTU27utmVnA0yymcWBEPArE9PbMf/+jywz+tuxX7DvstvBPXnZ+czKetdy76eCAC4pd+cvw+AJc+GpOBUNWu6+KTdJYYUa7DxO3J79AuBkYYIyc+akcP7ZVSywWhDkAzEZh32+16sxaBta2xBsE+M4bU0fQF9Ko/SY+9enfykF5eWtPqdAZvBGHxm8U7YqLwhRxRtSoqhoJbqxSXUtmLgJvplPVnP7z66C+o6XjfsduS67z3Zyfz6aTxzh1WB1WiJxI3J8RuVyZBuBGR3W4Xh3UstDAqdsdo9uZcPaBvyJ6dj2APeZHV9fXeddbadtISMQyTMUoM0/AjL+KXf4M+9GLXgVZXZnriG0A8OkdE8E4Nw7OqUtOCGSLk1BBATJZjZIdYxWO+WOx37gMfWn3inxm2vF1Tt1fvVfZnJ2eTthHnCEoDqSpZNkPMfDgiRkTOuSjRg+3uGNDrf+5VGX+aYx11oQSEtc3UagIF9+ny8lLEk2kmk1k8r0phdwuZ+Tm/8MXuzsOOLdZXNFvAGO126piJAVbDYFbxpuvYWs/OxN2hTOHctgqDoQrvcHK2uHh288H3u8/8QWut3y7hOnhR9WenZ6014hwDUEHhTzAS3yXdchBkSAi+qZC1drvdivfGGOQoY1/V55tSE44qvfIqFV6VYCTw3zM10vpZ/spL07RsG8QzwyTMaCZ8dsucPeQmM93viBs1rXR7ajoYS86BjLKB96Cws0tUFdnrJRYIh03mqs6jOT9rP/uHqw/9OD39FduwbpdwTp0D9NbZqWXyXWeCwuz3V6GkB4izVUt50ZbiKu52uy1GRPWIvzfq4+UBGBJxZW6XZvV4rCMlzdQWvx0QT08SKHwO1xBNZ7w4xXTmiOA8s1HvyXtSJe9VPHnP5L315D1bq85LOlEsqipKVil8G4UA0ORs3v7Wv1n/nSexXYsBbzYie3V7Jj4/OSWI68SQqkiJaYF1L74Y/hWR8M2I8FxEttttsIxD1mMUPKq6Kmvv2NhUiFs9BN5SoWkhODp/KX9CmZVIALYNTSZopx4E59l0MJ0ao86x7+CcdntYC2e9adV5Ml5E1ETJhQgFD0WVlL0KadOezZuP/sOrf/RzBkTOSbdU78l5Q3R2ekJQ9ZJ2EEs0scM33YKBhBjB5/KIaozgho0bag3vdptuv2Wud9IO8SrFPE+OIeKl8TcaTGZmm9VdttUj8grEiVaMZ9ilaAw3FrZRNiHKA1U4L9ZR2FnsHLq9GEOd1cbCOhC0MfBemyZ+zCxMWIRtRXui06kB//RPXv/rj1Fjdb/Tbs8i4rwhnJ2eMIXvuwRrNxFuoDnREhSm8rCMJr8vqkEm2qzXJY3GmFUdttScBYOrJI1jAl4OlapajO2LKAetbHTYScRsFBz2c1PYNSWeAmOIqHdwjtwOzpC0rKriQY16D+NIRZwnQ2oUUCExrjOL08nugf+pDy0/+VsTs8B2JW7P4sV5a+l0MYequLBbOeJGQcElOESCD33YfijxE3QHKFWViURkuVyWhDOqu3CEE44xxrHr4LAg2cnpaQ6spCkX/mbGgTrCeqQojKhAHAnDCIcNmd5BHMQaEXXedx01EzinllWFRaCa4jyGneKhk8lXnt5/+AP+6acaM8X2KpxOFd81tjmZL1S9qpCA0jJHDvIVYovSTUB6yhzI77Bpar1ed11nrS2xzfJUllA+QV/M89sjEllbKcDg6waq5baAA+ZKUSWCWMPGTwAaHEuBSjDLxHVKlq1X57Xbq2mMzF3XsWlBlqiBF9hwWsBhb+zDL2g/+fubv/uTdLVUo7xbqXNQUde1rT1ZzNX7KJUHIyGe6jtEDiRtfKtMuhD2DHCLAmCiSpyDPhTR/NEh3CjdZYKeEj5i7eW67HDcDgOYbohIiMPUS1/fDO6uQITIIJxeYsPh61jeQRyJMFRdZyYTiEO3V2sYrF5FlaRpbs3Nr//T9Ud/kfze09Zuw1QQLzKdNLPZ1LuO0/EWFY0/xZFUSimQVePRiytFSTfM2+12vV6nT7bFI18Jbi1Fsl/aCHcfuykNnhL9w9cNNNih1Pe2FAi7MuJmfYrPwk4x5E9VaJRr75U9vIf3UA8oE9R5tZ6CNaJTQNU089lUPvb3d7/+McOtOGf3TnUfGLxtJ9PpRJynuJci/dCMaEIktq7c+NA38oQPez8iQwO4vLzsC1wdb6vL6cvpsK4hysO84e1hKUtUkhQfVG04mKYAVAgUjlIFVY6wBUs9QFBWVRJV58h6FU+qUEjXYb8ntnCttgRl3W948cJWO//zH/D/4Xdp0sp+q96pCsR7L5N2MptN4T0B8bw1ha2exQ92JFGrfvehYEYtPFsSEctmu9lsNpuw87j034ZSOYryDdpvtJCKr4ugEo4VpOk3F5QgKiBQiLdR0IgChZD6cE46nNBTt0NnyTbkPVSUPIdKTs7b5fP+l37Ofemz2s6xuyYvLErinXTTdjKbtiqORILJQIg2smr8UY7R/lYTlrJOT2oSwMWDBxWUFUyjPFvhPlrC13JVQSUqnO9o6xaGdFrKCxtcIRQ+wxh+w05V1UMZ3onvyJO4jr1TcSKdUYg6c7KYPPPl7S//DK4u2Vjsr8KBBngv4uez2aRt1TskkxOBa7NojtlhlNzrbHcQs6pwUCQKQBtrry6vdrtd27YVEZcglgXWIzeYNKNwl4nLEtAPKnE027KAlEUFieLg14X/SziHQBrdW3inxkKFXAdjuQ1HqPcTt+ica2cn/Ok/2P7LX1K3JWLtNpDwQSLvRWbTadu03nWcmCl+Z7HcQ19YY4UDBlDcehLO9cVPDEmMnzLzfre/vLxsmmbIpBj42RnKUEtpuo2PcZHrBiKyRUHJfmJGXwXXNmFk6kyaqiLwHoC6jtgwC5zTzqHZm262O7XN6dz83q/vfu83YA1BqduFE6mqXkQWs7ltrHjPiJ/Io7gpu/judYpnlharpq1HIWSQOpY1duz//fv3q00/lQgPES/BHdp8laIbDltFRERUrRlGjwDJDsleed2U+M0xDasbBBX1EJAaeK/Gq3pSz17Eti07/o2Pb/7TH1pr1QukIxEowhnV+XxhjVUvJOmj3WnddzjHK1WTGLmPVIJbVa219+/f3263k8lk+BXeSpYrlI9BWY3EDWlK9MvjbKkdVQAMiB+p4HiAltgAMIqADcAQjfu1AIjCOW4a74Wms1adfOLXurtPmWYC58i7UJsXgepivjDWiHdMBHiAVNL27H5/qsmb+ESJEbb9R/2nShzD+U3TrFar6+vrTM0lfMcQOUYUw5TVv8OBKce15xkeLTEFC9IDidtzlcI2AWXAExHDe3A4m2cwn7ebVffJf4vVBdup+k7UkwRbUQAs5nPDpN6FsYx0rIhBQx3pz2BGp1mnUKRNgSFKZ+16vb57927TNCUKxyArFReSYh1NT4MDnT2aHRWIoWeoEb9+BRps5rTqo4pw8iQAxOB0sAGqos7Dmqmxl3e7L32BJMROOwqxzdABYL6YGyaIp7A/vPrsWmn7jNJFaqGIMDFx+OR7TBbWUJ577jlrx7+gWOJeGQkVQKMDU5FMuY1gFGWg/927VERkjJDu4H0BGn49LjIhR28c0LBgHQ6YqjXG0sV9f+85wCsTO9EQDFEV9cQ0m8+ZoN4xiJPuOiyzjslIdR8JNxjYJMqce2iM2Ww2d+/eDb83UgldOWbDscwph+gPx6nijZxldETrw0JEFP7SYXHpQ5iaI3yqIB+nuoqKKBtL7K8u6OrCEnsi8V7i1qH402zz+TzN+sNwlhOrP+q1KJVpwhk6Vc3fzmTm1Wr1/PPPVygfw7R6UtVeZh/SSPW8YrbyzGtPGQZ082eLhj2E9gqN2ztFAY8Q7yE1pLq8wG4DNp0K1EPitgpVZeLFfA4gRNWYKJzXRtmGVF12ryukygaW0geAmS8uLoL2q6ZzicvQuhiSRp7olW6sjA30BaLEulrtPSznyCE4kLbUJR7O5kf0EGIML+2cgwrEEDFEVkuIYyURIdW0g5y8iDFmPp8hnM8hItFQFAauVIlgHyAoPHE6WpEVoaoxxnt/9+7d7XY7nU6PGRXD56NsMHxyg5IYTV+VHJay0mvCwR4NePZ/bzyYb0T5o2lIycBQeO/2+yybFDYCSLD3hJln06mqqERWj9ug+43LN+G3FQrZCW/D5oJ4vIfi0RMyxqxWqwcPHojIZDI5tsNtlIjK+yEVHCukxHq0upw+f9vucLy7JAzV+AM7eURDgvgHIjPG02Qa9mv4MEBxIoRvahFUYYhOT0+9iniJn9Ee4afDRWFpqhDn1IYqGTPTfr+/vLxcr9eTyaQpzvaWpVWKbkgX5cStHuYCR6m8KrOqtHyeqKOnOuOmQFD+iGzfwELaLC7h4++iTpKlnaxfjfasqq53O+fc4mRhm4aRYuwFA/b6wxS+3Z6sZFJVqBJzHmnDFkT7/e766mq9XhPRdDrNv44zBOUYlBWIFSfcwMWjhYzifhjXxWJRl5K5L/I1ayLrTJ3xQDmFFfCww3588J133b7z3hMwmU5ms/l0Oh1+hSIWjmhUIwUsMj8wUzAFVXS73a9Wq+1mQ6Rt28RQVypqRH8ecdiG4/G1wFq9HVWnQxVKi8UiZ6tJKivnwS+mpv6EVtaBxLIRIQAmquK9cw6qtmmm0+l0Om2axhhDFPfpptLiacX4k7GpYSKy6/bb7Xa32+13Lv6EU/pRLQwEcBSUIRDHoPzPvYbMXlNNCXTdLALiTprBUVkA6etmSZMWPUlLMCj+I94rICLee/ECqDGmaZqmaW1jmdkwU1xoj+f8RcQ555zb7/fOufDzOcYYY+IIUSTuGrWhfGEgRsc04aiMH3tbvarK7P3qXKCOYTuKJlLaJF1fxyZp4Pf8OJBsZu8g4yriRRJdI5P/qNIPu9GiS0LpywhFV0vVn/ntxk7dhOkNc2JIGhUUQ90b7sc2OVZKABiKTFVToIxc2cF1PHT18Ntf0WFLP0TYK2cgdMVvJRxVaDf0eUTZEpVfhkL6IdbQsCFA6MtTzhU+lZazhDQiUn16MRdijy0kH6qJ5nLPZ9TkMYSMyWpJD4AYU86ip2BiUekNoerNtlEltlXnK+VWN7uQ9LI0Zl4XW8KIaDabhSyr1WqUYWu2JVLV2WxGRCFL2c7pdArUsxwAnZ+fS/H1sYTjiME4+FOh8cOsiF+uHrE9c8aKCjPQZU+GkA1rv6FtXzUZEe12ux/4gR947LHHtttt27bPPPPMk08+GYbkzW9+83w+H/n45UCot9vtr/7qrxLRE088EZANv/D37LPP/sqv/EpwU8uWENH/DxhUrOo8Ts4PAAAAAElFTkSuQmCC" alt=""><span class="flogo-t">Speed<span>EX</span> Transportation</span></div>
+  <div class="fcopy">© 2025 SpeedEX Transportation. Мукачево, Україна.</div>
+  <nav class="fnav"><a href="#about">Про нас</a><a href="#fleet">Парк</a><a href="#services">Послуги</a><a href="#contact">Контакти</a></nav>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
-  const canvas=document.getElementById('three-canvas');
-  const wrapper=document.getElementById('viewer-wrapper');
-  const W=wrapper.clientWidth,H=wrapper.clientHeight;
-  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-  renderer.setSize(W,H);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-  renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const wrap=document.getElementById('viewer');
+const canvas=document.getElementById('cv');
+const tooltip=document.getElementById('tooltip');
+const ttTitle=document.getElementById('tt-title');
+const ttRows=document.getElementById('tt-rows');
+const W=wrap.clientWidth,H=wrap.clientHeight;
 
-  const scene=new THREE.Scene();
-  scene.background=new THREE.Color(0x111111);
-  scene.fog=new THREE.FogExp2(0x111111,0.016);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setSize(W,H);renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
 
-  const camera=new THREE.PerspectiveCamera(42,W/H,0.1,200);
-  camera.position.set(14,5,16);
-  camera.lookAt(0,1.5,0);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x050507);
+scene.fog=new THREE.FogExp2(0x050507,0.012);
 
-  scene.add(new THREE.AmbientLight(0x304060,0.9));
-  const sun=new THREE.DirectionalLight(0xffffff,1.5);
-  sun.position.set(12,22,10); sun.castShadow=true;
-  sun.shadow.mapSize.set(2048,2048); scene.add(sun);
-  const rim=new THREE.DirectionalLight(0x0088cc,0.7);
-  rim.position.set(-10,8,-12); scene.add(rim);
-  const fill=new THREE.DirectionalLight(0x001133,0.4);
-  fill.position.set(0,-5,8); scene.add(fill);
-  const cyan=new THREE.PointLight(0x00BFFF,1.5,35);
-  cyan.position.set(-5,6,8); scene.add(cyan);
-  const cyan2=new THREE.PointLight(0x005599,0.8,25);
-  cyan2.position.set(5,3,-8); scene.add(cyan2);
+const camera=new THREE.PerspectiveCamera(38,W/H,0.1,300);
+camera.position.set(16,6,18);camera.lookAt(0,2,0);
 
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshStandardMaterial({color:0x080808,roughness:0.9,metalness:0.15}));
-  ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
-  const grid=new THREE.GridHelper(50,50,0x00BFFF,0x0d1a22);
-  grid.position.y=0.01; grid.material.opacity=0.2; grid.material.transparent=true; scene.add(grid);
+// Lighting
+scene.add(new THREE.AmbientLight(0x1a2030,1.4));
+const key=new THREE.DirectionalLight(0xffffff,2.5);
+key.position.set(15,28,14);key.castShadow=true;
+key.shadow.mapSize.set(4096,4096);key.shadow.camera.left=-22;key.shadow.camera.right=22;
+key.shadow.camera.top=18;key.shadow.camera.bottom=-18;key.shadow.camera.far=80;
+scene.add(key);
+const fill=new THREE.DirectionalLight(0x1a3050,1.0);fill.position.set(-14,10,-10);scene.add(fill);
+const rim=new THREE.DirectionalLight(0x00D4FF,0.55);rim.position.set(-8,10,-16);scene.add(rim);
+const pCx=new THREE.PointLight(0x00D4FF,3.5,26);pCx.position.set(-6,8,9);scene.add(pCx);
+const pCx2=new THREE.PointLight(0x006688,2,20);pCx2.position.set(9,4,-10);scene.add(pCx2);
 
-  const mCab=new THREE.MeshStandardMaterial({color:0x0e0e0e,roughness:0.2,metalness:0.9,envMapIntensity:1});
-  const mBody=new THREE.MeshStandardMaterial({color:0x0a0a0a,roughness:0.35,metalness:0.6});
-  const mChrome=new THREE.MeshStandardMaterial({color:0x909090,roughness:0.08,metalness:1.0});
-  const mGlass=new THREE.MeshStandardMaterial({color:0x1a3a50,roughness:0.04,metalness:0.2,transparent:true,opacity:0.72});
-  const mWheel=new THREE.MeshStandardMaterial({color:0x181818,roughness:0.85,metalness:0.05});
-  const mRim=new THREE.MeshStandardMaterial({color:0x606060,roughness:0.15,metalness:0.95});
-  const mLight=new THREE.MeshStandardMaterial({color:0x00BFFF,emissive:0x00BFFF,emissiveIntensity:2,roughness:0.05});
-  const mLightR=new THREE.MeshStandardMaterial({color:0xff2200,emissive:0xff2200,emissiveIntensity:2,roughness:0.05});
-  const mExhaust=new THREE.MeshStandardMaterial({color:0x2a2a2a,roughness:0.55,metalness:0.8});
-  const mFrame=new THREE.MeshStandardMaterial({color:0x141414,roughness:0.55,metalness:0.7});
-  const mAccent=new THREE.MeshStandardMaterial({color:0x00BFFF,emissive:0x002255,emissiveIntensity:0.4,roughness:0.25,metalness:0.6});
+// Ground
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100),
+  new THREE.MeshStandardMaterial({color:0x040406,roughness:0.75,metalness:0.5}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const grid=new THREE.GridHelper(60,60,0x00D4FF,0x0a1520);
+grid.position.y=0.01;grid.material.opacity=0.12;grid.material.transparent=true;scene.add(grid);
 
-  function bx(w,h,d,m,x,y,z,rx,ry,rz){
-    const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
-    mesh.position.set(x,y,z);
-    if(rx)mesh.rotation.x=rx; if(ry)mesh.rotation.y=ry; if(rz)mesh.rotation.z=rz;
-    mesh.castShadow=true; mesh.receiveShadow=true; return mesh;
+// Materials
+const mBlk=new THREE.MeshStandardMaterial({color:0x0a0a0b,roughness:0.15,metalness:0.95});
+const mVBlk=new THREE.MeshStandardMaterial({color:0x060607,roughness:0.22,metalness:0.88});
+const mChr=new THREE.MeshStandardMaterial({color:0x909090,roughness:0.06,metalness:1.0});
+const mDChr=new THREE.MeshStandardMaterial({color:0x4a4a4a,roughness:0.14,metalness:0.96});
+const mGlass=new THREE.MeshStandardMaterial({color:0x0d2238,roughness:0.03,metalness:0.12,transparent:true,opacity:0.72});
+const mRubber=new THREE.MeshStandardMaterial({color:0x111113,roughness:0.95,metalness:0.02});
+const mRim=new THREE.MeshStandardMaterial({color:0x585858,roughness:0.1,metalness:0.98});
+const mCyan=new THREE.MeshStandardMaterial({color:0x00D4FF,emissive:0x00D4FF,emissiveIntensity:2.2,roughness:0.06});
+const mRed=new THREE.MeshStandardMaterial({color:0xff1800,emissive:0xff1800,emissiveIntensity:1.8,roughness:0.08});
+const mFrame=new THREE.MeshStandardMaterial({color:0x0f0f11,roughness:0.58,metalness:0.72});
+const mExh=new THREE.MeshStandardMaterial({color:0x222226,roughness:0.48,metalness:0.86});
+const mAcc=new THREE.MeshStandardMaterial({color:0x00D4FF,emissive:0x003444,emissiveIntensity:0.7,roughness:0.2,metalness:0.6});
+const mWht=new THREE.MeshStandardMaterial({color:0xe0e0e5,roughness:0.45,metalness:0.02});
+
+function bx(w,h,d,m,x,y,z,rx,ry,rz){
+  const ms=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+  ms.position.set(x,y,z);
+  if(rx)ms.rotation.x=rx;if(ry)ms.rotation.y=ry;if(rz)ms.rotation.z=rz;
+  ms.castShadow=true;ms.receiveShadow=true;return ms;
+}
+function cy(rt,rb,h,s,m,x,y,z,rx){
+  const ms=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,s),m);
+  ms.position.set(x,y,z);if(rx)ms.rotation.x=rx;ms.castShadow=true;return ms;
+}
+
+// ─ CLICKABLE PARTS registry ─
+const parts=[]; // {mesh, name, data}
+function reg(mesh,name,data){mesh.userData={part:true,name,data};parts.push(mesh);return mesh;}
+
+function makeWheel(x,y,z,tag){
+  const g=new THREE.Group();
+  const tyre=cy(0.59,0.59,0.46,36,mRubber,0,0,0,Math.PI/2);
+  reg(tyre,'Колесо '+tag,{
+    'Виробник':'Michelin X MultiWay 3D XDE',
+    'Розмір':'315/70 R22.5',
+    'Навантаження':'до 3 550 кг',
+    'Протектор':'ТН, 15 мм',
+    'Тиск':'8.5 бар'
+  });
+  g.add(tyre);
+  const rim2=cy(0.43,0.43,0.48,36,mRim,0,0,0,Math.PI/2);
+  reg(rim2,'Диск '+tag,{
+    'Матеріал':'Алюміній',
+    'Розмір':'9.00×22.5',
+    'Колір':'Темний хром',
+    'Кількість болтів':'10×335',
+    'Виробник':'Alcoa'
+  });
+  g.add(rim2);
+  g.add(cy(0.16,0.16,0.50,16,mDChr,0,0,0,Math.PI/2));
+  for(let i=0;i<10;i++){const a=i*Math.PI/5;const sp=cy(0.027,0.027,0.36,8,mChr,Math.cos(a)*0.23,Math.sin(a)*0.23,0,Math.PI/2);sp.rotation.z=a;g.add(sp);}
+  for(let i=0;i<6;i++){const a=i*Math.PI/3;g.add(cy(0.022,0.022,0.52,6,mChr,Math.cos(a)*0.145,Math.sin(a)*0.145,0,Math.PI/2));}
+  g.position.set(x,y,z);return g;
+}
+
+const truck=new THREE.Group();scene.add(truck);
+
+// ═══ CAB ═══
+const cab=new THREE.Group();
+
+// Body
+const cabBody=bx(2.56,2.38,3.32,mBlk,0,1.7,0);
+reg(cabBody,'Кабіна Volvo FH Globetrotter',{
+  'Модель':'Volvo FH500 Globetrotter XL',
+  'Рік':'2020',
+  'Двигун':'D13K500, 500 к.с.',
+  'Крутний момент':'2 600 Нм при 1 000 об/хв',
+  'Трансмісія':'I-Shift 12-ст. автомат',
+  'Підвіска':'Пневматична 4-точкова'
+});
+cab.add(cabBody);
+
+cab.add(bx(2.50,0.88,2.98,mBlk,0,3.28,0.1));
+cab.add(bx(2.46,0.24,2.82,mBlk,0,3.74,0.1));
+cab.add(bx(2.44,0.44,0.64,mBlk,0,3.86,-1.3));
+cab.add(bx(0.1,2.65,2.88,mBlk,-1.4,2.72,0.1));
+cab.add(bx(0.1,2.65,2.88,mBlk,1.4,2.72,0.1));
+cab.add(bx(2.56,2.38,0.18,mVBlk,0,1.7,-1.74));
+// Bumper
+cab.add(bx(2.68,0.54,0.40,mDChr,0,0.50,-1.74));
+cab.add(bx(2.2,0.2,0.3,mFrame,0,0.24,-1.70));
+cab.add(bx(1.62,0.24,0.2,mBlk,0,0.56,-1.86));
+cab.add(bx(0.44,0.48,0.34,mBlk,-1.1,0.50,-1.8));
+cab.add(bx(0.44,0.48,0.34,mBlk,1.1,0.50,-1.8));
+// Grille
+const grille=bx(1.94,1.1,0.1,mDChr,0,1.2,-1.78);
+reg(grille,'Решітка радіатора',{
+  'Тип':'Volvo VEB+ (моторний гальмо)',
+  'Радіатор':'560×870 мм, алюміній',
+  'Інтеркулер':'Повітря-повітря',
+  'Вентилятор':'Вісцозна муфта ⌀720',
+  'Охолоджувальна рідина':'25 л'
+});
+cab.add(grille);
+for(let i=0;i<7;i++) cab.add(bx(1.9,0.046,0.06,mFrame,0,0.72+i*0.15,-1.81));
+for(let i=-4;i<=4;i++) cab.add(bx(0.04,1.08,0.04,mFrame,i*0.22,1.2,-1.82));
+cab.add(cy(0.27,0.27,0.08,20,mAcc,0,1.06,-1.80,0));
+// Windscreen
+cab.add(bx(2.24,1.1,0.09,mGlass,0,2.38,-1.78,0.18,0,0));
+cab.add(bx(2.24,0.17,0.09,mBlk,0,1.88,-1.79));
+// Side windows
+cab.add(bx(0.07,0.8,1.06,mGlass,-1.32,2.22,-0.55));
+cab.add(bx(0.07,0.8,1.06,mGlass,1.32,2.22,-0.55));
+cab.add(bx(0.07,0.46,0.62,mGlass,-1.32,2.88,0.62));
+cab.add(bx(0.07,0.46,0.62,mGlass,1.32,2.88,0.62));
+cab.add(bx(2.14,0.67,0.07,mGlass,0,2.58,1.74));
+// Headlights
+const hl=bx(0.56,0.3,0.1,mBlk,-0.9,1.44,-1.79);
+reg(hl,'Фара ліва (LED)',{
+  'Тип':'Full LED Adaptive Headlights',
+  'Функції':'AHC, DRL, поворот',
+  'Потужність DRL':'24 Вт × 2',
+  'Дальній пучок':'до 350 м',
+  'Стандарт':'ECE R112/R7'
+});
+cab.add(hl);
+const hr=bx(0.56,0.3,0.1,mBlk,0.9,1.44,-1.79);
+reg(hr,'Фара права (LED)',{
+  'Тип':'Full LED Adaptive Headlights',
+  'Функції':'AHC, DRL, поворот',
+  'Потужність DRL':'24 Вт × 2',
+  'Дальній пучок':'до 350 м',
+  'Стандарт':'ECE R112/R7'
+});
+cab.add(hr);
+cab.add(bx(0.48,0.07,0.08,mCyan,-0.9,1.62,-1.79));
+cab.add(bx(0.48,0.07,0.08,mCyan,0.9,1.62,-1.79));
+cab.add(bx(0.42,0.18,0.08,mWht,-0.9,1.44,-1.79));
+cab.add(bx(0.42,0.18,0.08,mWht,0.9,1.44,-1.79));
+cab.add(bx(2.1,0.064,0.08,mCyan,0,1.75,-1.79));
+cab.add(bx(0.22,0.13,0.07,mCyan,-0.74,0.5,-1.86));
+cab.add(bx(0.22,0.13,0.07,mCyan,0.74,0.5,-1.86));
+// Mirrors
+cab.add(bx(0.07,0.1,0.54,mBlk,-1.44,2.38,-1.14));
+cab.add(bx(0.07,0.1,0.54,mBlk,1.44,2.38,-1.14));
+cab.add(bx(0.07,0.38,0.3,mBlk,-1.54,2.3,-1.02));
+cab.add(bx(0.07,0.38,0.3,mBlk,1.54,2.3,-1.02));
+// Exhaust
+const exh=cy(0.076,0.076,2.2,18,mChr,-1.1,3.28,1.0,0);
+reg(exh,'Вихлопна труба',{
+  'Кількість труб':'2 (спарені)',
+  'Діаметр':'76 мм',
+  'Система':'EGR + SCR AdBlue',
+  'Стандарт викидів':'Euro 6',
+  'AdBlue-бак':'60 л'
+});
+cab.add(exh);
+cab.add(cy(0.066,0.066,2.2,18,mChr,-1.1,3.28,0.76,0));
+cab.add(cy(0.1,0.076,0.08,18,mChr,-1.1,4.40,1.0,0));
+cab.add(cy(0.09,0.068,0.08,18,mChr,-1.1,4.40,0.76,0));
+// Steps
+cab.add(bx(0.58,0.1,0.6,mFrame,-1.22,0.37,-0.92));
+cab.add(bx(0.58,0.1,0.6,mFrame,1.22,0.37,-0.92));
+cab.add(bx(0.58,0.1,0.6,mFrame,-1.22,0.72,-0.92));
+cab.add(bx(0.58,0.1,0.6,mFrame,1.22,0.72,-0.92));
+// Fuel tanks
+const ftL=cy(0.32,0.32,1.42,26,mChr,-1.26,0.97,1.02,0);
+reg(ftL,'Паливний бак (лівий)',{
+  'Об'єм':'600 л (дизель)',
+  'Матеріал':'Алюміній',
+  'Кількість баків':'2 × 600 л',
+  'Витрата':'~26–28 л/100 км',
+  'Фільтр':'Mann WK940/33'
+});
+cab.add(ftL);
+cab.add(cy(0.32,0.32,1.42,26,mChr,1.26,0.97,1.02,0));
+cab.add(cy(0.1,0.1,0.06,14,mDChr,-1.26,1.69,0.4,0));
+cab.add(cy(0.1,0.1,0.06,14,mDChr,1.26,1.69,0.4,0));
+// Air tanks
+cab.add(cy(0.14,0.14,0.88,14,mChr,-0.87,0.87,0.87,Math.PI/2));
+cab.add(cy(0.14,0.14,0.88,14,mChr,0.87,0.87,0.87,Math.PI/2));
+// Roof lights
+for(let i=-1;i<=1;i++) cab.add(bx(0.1,0.08,0.08,mCyan,i*0.5,3.97,-1.34));
+cab.add(cy(0.018,0.012,0.68,6,mChr,0.82,4.14,-1.02,0));
+
+cab.position.z=-6.3;
+truck.add(cab);
+
+// ═══ CHASSIS ═══
+truck.add(bx(0.22,0.26,11.6,mFrame,-0.94,0.70,0));
+truck.add(bx(0.22,0.26,11.6,mFrame,0.94,0.70,0));
+for(let i=-4.6;i<=4.6;i+=1.1) truck.add(bx(2.02,0.18,0.22,mFrame,0,0.70,i));
+truck.add(cy(0.63,0.63,0.14,24,mChr,0,0.86,-2.05,0));
+truck.add(bx(1.22,0.08,0.72,mChr,0,0.92,-1.88));
+truck.add(cy(0.14,0.14,0.88,14,mChr,-0.87,0.9,0.87,Math.PI/2));
+truck.add(cy(0.14,0.14,0.88,14,mChr,0.87,0.9,0.87,Math.PI/2));
+
+// ═══ TRACTOR WHEELS ═══
+truck.add(makeWheel(-1.36,0.62,-5.1,'стер. L'));
+truck.add(makeWheel(1.36,0.62,-5.1,'стер. R'));
+truck.add(makeWheel(-1.36,0.62,-2.45,'привід1 L вн.'));
+truck.add(makeWheel(1.36,0.62,-2.45,'привід1 R вн.'));
+truck.add(makeWheel(-1.72,0.62,-2.45,'привід1 L зовн.'));
+truck.add(makeWheel(1.72,0.62,-2.45,'привід1 R зовн.'));
+truck.add(makeWheel(-1.36,0.62,-0.72,'привід2 L вн.'));
+truck.add(makeWheel(1.36,0.62,-0.72,'привід2 R вн.'));
+truck.add(makeWheel(-1.72,0.62,-0.72,'привід2 L зовн.'));
+truck.add(makeWheel(1.72,0.62,-0.72,'привід2 R зовн.'));
+
+// ═══ STAS TRAILER ═══
+const trl=new THREE.Group();
+
+// Main body
+const trBody=bx(2.58,2.88,9.72,mBlk,0,2.74,0);
+reg(trBody,'Причіп-зерновоз STAS',{
+  'Модель':'STAS S-300ZX Grain Tipper',
+  'Довжина кузова':'9.85 м',
+  'Об'єм':'47 м³',
+  'Вантажопідйомність':'28 т',
+  'Матеріал дна':'HARDOX 450',
+  'Підйом кузова':'Гідравлічний, 56°'
+});
+trl.add(trBody);
+
+trl.add(bx(2.58,0.60,9.72,mVBlk,0,1.25,0,0.25,0,0));
+trl.add(bx(2.58,0.60,9.72,mVBlk,0,1.25,0,-0.25,0,0));
+trl.add(bx(2.58,2.88,0.12,mVBlk,0,2.74,-4.92));
+trl.add(bx(2.58,2.88,0.12,mVBlk,0,2.74,4.92));
+trl.add(bx(2.66,0.14,9.78,mChr,0,4.20,0));
+
+// STAS ribs
+for(let z=-4.7;z<=4.7;z+=0.86){
+  trl.add(bx(0.055,2.92,0.055,mDChr,-1.32,2.74,z));
+  trl.add(bx(0.055,2.92,0.055,mDChr,1.32,2.74,z));
+}
+[1.42,2.12,2.88,3.58,4.14].forEach(y=>{
+  trl.add(bx(2.66,0.07,9.74,mDChr,0,y,0));
+});
+
+// Branding panel
+trl.add(bx(0.06,0.95,4.4,mWht,-1.35,2.02,-0.55));
+trl.add(bx(0.06,0.95,4.4,mWht,1.35,2.02,-0.55));
+trl.add(bx(0.066,0.13,4.42,mCyan,-1.36,2.52,-0.55));
+trl.add(bx(0.066,0.13,4.42,mCyan,1.36,2.52,-0.55));
+trl.add(cy(0.29,0.29,0.068,22,mBlk,-1.36,2.08,-1.45,Math.PI/2));
+trl.add(cy(0.29,0.29,0.068,22,mBlk,1.36,2.08,-1.45,Math.PI/2));
+trl.add(bx(0.068,0.094,0.46,mCyan,-1.37,2.14,-1.45,0,0,0.52));
+trl.add(bx(0.068,0.094,0.46,mCyan,1.37,2.14,-1.45,0,0,0.52));
+
+// Discharge hatches
+[-2.45,-0.8,0.85,2.5].forEach(z=>{
+  trl.add(bx(0.7,0.22,1.08,mChr,-0.36,0.58,z));
+  trl.add(bx(0.7,0.22,1.08,mDChr,-0.36,0.44,z));
+});
+
+const axle=bx(0.82,0.34,9.78,mFrame,0,0.42,0);
+reg(axle,'Ходова частина STAS',{
+  'Осі':'3 × SAF INTRA',
+  'Підвіска':'Пневматична',
+  'Тип гальм':'Дискові 19.5"',
+  'ABS/EBS':'WABCO EBS-E',
+  'Висота рами':'1 040 мм'
+});
+trl.add(axle);
+
+trl.add(bx(0.2,0.25,9.92,mFrame,-0.96,0.76,0));
+trl.add(bx(0.2,0.25,9.92,mFrame,0.96,0.76,0));
+trl.add(bx(2.12,0.2,9.72,mFrame,0,0.70,0));
+
+// Landing gear
+trl.add(bx(0.14,1.02,0.14,mChr,-0.82,0.28,-4.06));
+trl.add(bx(0.14,1.02,0.14,mChr,0.82,0.28,-4.06));
+trl.add(bx(1.84,0.1,0.4,mChr,0,-0.2,-4.06));
+
+// Rear lights
+trl.add(bx(0.34,0.28,0.09,mRed,-1.12,2.2,4.94));
+trl.add(bx(0.34,0.28,0.09,mRed,1.12,2.2,4.94));
+trl.add(bx(0.34,0.2,0.09,mRed,-1.12,1.9,4.94));
+trl.add(bx(0.34,0.2,0.09,mRed,1.12,1.9,4.94));
+trl.add(bx(0.74,0.07,0.07,mCyan,0,1.72,4.94));
+trl.add(bx(0.74,0.07,0.07,mWht,0,1.58,4.94));
+trl.add(bx(2.74,0.2,0.28,mChr,0,0.5,4.94));
+
+// Mudguards
+[[1.38,3.7],[1.38,2.5],[1.38,1.3]].forEach(([x,z])=>{
+  trl.add(bx(0.06,0.54,0.86,mBlk,-x,0.38,z));
+  trl.add(bx(0.06,0.54,0.86,mBlk,x,0.38,z));
+});
+
+// Trailer wheels
+[1.66,3.0,4.34].forEach(z=>{
+  trl.add(makeWheel(-1.32,0.60,z,'пр. L '+Math.round(z)));
+  trl.add(makeWheel(1.32,0.60,z,'пр. R '+Math.round(z)));
+});
+
+trl.position.z=4.7;
+truck.add(trl);
+truck.position.set(0,0,-1.6);
+
+// ─ RAYCASTING ─
+const raycaster=new THREE.Raycaster();
+const mouse=new THREE.Vector2();
+let tooltipVisible=false;
+let zoomTarget=null,zoomFrom=null,zoomProgress=-1;
+const origCamPos=camera.position.clone();
+const origLookAt=new THREE.Vector3(0,2,0);
+
+function showTooltip(name,data,mx,my){
+  ttTitle.textContent=name;
+  ttRows.innerHTML='';
+  Object.entries(data).forEach(([k,v])=>{
+    const row=document.createElement('div');row.className='tt-row';
+    row.innerHTML=`<span class="tt-key">${k}</span><span class="tt-val">${v}</span>`;
+    ttRows.appendChild(row);
+  });
+  const tw=tooltip.offsetWidth||240,th=tooltip.offsetHeight||160;
+  let tx=mx+16,ty=my-th/2;
+  if(tx+tw>wrap.clientWidth-10) tx=mx-tw-16;
+  if(ty<8) ty=8;
+  if(ty+th>wrap.clientHeight-8) ty=wrap.clientHeight-th-8;
+  tooltip.style.left=tx+'px';tooltip.style.top=ty+'px';
+  tooltip.classList.add('show');tooltipVisible=true;
+}
+function hideTooltip(){tooltip.classList.remove('show');tooltipVisible=false;}
+
+wrap.addEventListener('click',e=>{
+  const rect=wrap.getBoundingClientRect();
+  mouse.x=((e.clientX-rect.left)/wrap.clientWidth)*2-1;
+  mouse.y=-((e.clientY-rect.top)/wrap.clientHeight)*2+1;
+  raycaster.setFromCamera(mouse,camera);
+  const hits=raycaster.intersectObjects(truck.children,true);
+  let found=null;
+  for(const h of hits){if(h.object.userData&&h.object.userData.part){found=h;break;}}
+  if(found){
+    showTooltip(found.object.userData.name,found.object.userData.data,e.clientX-rect.left,e.clientY-rect.top);
+    // Smooth zoom to part
+    zoomFrom=camera.position.clone();
+    const wp=new THREE.Vector3();found.object.getWorldPosition(wp);
+    const dir=camera.position.clone().sub(wp).normalize();
+    zoomTarget=wp.clone().add(dir.multiplyScalar(3.5));
+    zoomProgress=0;
+  } else {
+    if(tooltipVisible) hideTooltip();
   }
-  function cy(rt,rb,h,seg,m,x,y,z,rx){
-    const mesh=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);
-    mesh.position.set(x,y,z); if(rx)mesh.rotation.x=rx;
-    mesh.castShadow=true; return mesh;
+});
+
+wrap.addEventListener('mousemove',e=>{
+  if(tooltipVisible&&!zoomTarget){
+    const rect=wrap.getBoundingClientRect();
+    const tw=tooltip.offsetWidth||240,th=tooltip.offsetHeight||160;
+    let tx=e.clientX-rect.left+16,ty=e.clientY-rect.top-th/2;
+    if(tx+tw>wrap.clientWidth-10) tx=e.clientX-rect.left-tw-16;
+    if(ty<8) ty=8;
+    if(ty+th>wrap.clientHeight-8) ty=wrap.clientHeight-th-8;
+    tooltip.style.left=tx+'px';tooltip.style.top=ty+'px';
   }
-  function wheel(x,y,z){
-    const g=new THREE.Group();
-    g.add(cy(0.56,0.56,0.44,28,mWheel,0,0,0,Math.PI/2));
-    g.add(cy(0.4,0.4,0.46,28,mRim,0,0,0,Math.PI/2));
-    g.add(cy(0.14,0.14,0.46,12,mChrome,0,0,0,Math.PI/2));
-    for(let i=0;i<8;i++){
-      const a=i*Math.PI/4;
-      const sp=cy(0.035,0.035,0.34,8,mChrome,Math.cos(a)*0.2,Math.sin(a)*0.2,0,Math.PI/2);
-      sp.rotation.z=a; g.add(sp);
+});
+
+// ─ INTERACTION ─
+let autoRot=true,dragging=false,prevX=0,prevY=0;
+let rotY=0.32,rotX=0.09,tgtY=0.32,tgtX=0.09;
+
+const hint=document.getElementById('vhint');
+setTimeout(()=>hint.style.opacity='0',5000);
+
+wrap.addEventListener('mousedown',e=>{dragging=true;autoRot=false;prevX=e.clientX;prevY=e.clientY;hint.style.opacity='0';});
+window.addEventListener('mouseup',()=>dragging=false);
+window.addEventListener('mousemove',e=>{
+  if(!dragging)return;
+  tgtY+=(e.clientX-prevX)*0.0095;tgtX+=(e.clientY-prevY)*0.0065;
+  tgtX=Math.max(-0.55,Math.min(0.62,tgtX));
+  prevX=e.clientX;prevY=e.clientY;
+});
+wrap.addEventListener('touchstart',e=>{dragging=true;autoRot=false;prevX=e.touches[0].clientX;prevY=e.touches[0].clientY;},{passive:true});
+window.addEventListener('touchend',()=>dragging=false);
+window.addEventListener('touchmove',e=>{
+  if(!dragging)return;
+  tgtY+=(e.touches[0].clientX-prevX)*0.0095;tgtX+=(e.touches[0].clientY-prevY)*0.0065;
+  tgtX=Math.max(-0.55,Math.min(0.62,tgtX));
+  prevX=e.touches[0].clientX;prevY=e.touches[0].clientY;
+},{passive:true});
+wrap.addEventListener('wheel',e=>{
+  camera.position.multiplyScalar(1+e.deltaY*0.001);
+  camera.position.clampLength(9,42);
+},{passive:true});
+
+// Double-click = zoom back
+wrap.addEventListener('dblclick',()=>{
+  if(zoomTarget){zoomTarget=null;zoomFrom=camera.position.clone();zoomProgress=0;hideTooltip();}
+});
+
+window.selUnit=function(idx,btn){
+  document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');autoRot=true;tgtY=rotY+Math.PI*0.58*idx;
+};
+
+let clock=0;
+function animate(){
+  requestAnimationFrame(animate);clock+=0.005;
+  if(autoRot)tgtY+=0.0022;
+  rotY+=(tgtY-rotY)*0.045;rotX+=(tgtX-rotX)*0.045;
+  truck.rotation.y=rotY;truck.rotation.x=rotX;
+  truck.position.y=Math.sin(clock)*0.038;
+  // Zoom animation
+  if(zoomProgress>=0&&zoomProgress<1){
+    zoomProgress=Math.min(1,zoomProgress+0.035);
+    const ease=1-Math.pow(1-zoomProgress,3);
+    const dest=zoomTarget||origCamPos;
+    camera.position.lerpVectors(zoomFrom,dest,ease);
+    camera.lookAt(0,2,0);
+    if(zoomProgress>=1){
+      if(!zoomTarget){zoomProgress=-1;}
     }
-    g.position.set(x,y,z); return g;
   }
+  pCx.position.x=Math.sin(clock*0.55)*9;pCx.position.z=Math.cos(clock*0.55)*9;
+  pCx2.position.x=Math.cos(clock*0.42)*7;pCx2.position.z=Math.sin(clock*0.42)*7;
+  renderer.render(scene,camera);
+}
+animate();
 
-  const truck=new THREE.Group();
-  scene.add(truck);
-
-  // === CAB (Volvo FH500) ===
-  const cab=new THREE.Group();
-  // Main cab block
-  cab.add(bx(2.5,2.3,3.2,mCab,0,1.65,0));
-  // High roof
-  cab.add(bx(2.42,0.72,2.8,mCab,0,3.11,0.15));
-  // Roof spoiler front
-  cab.add(bx(2.35,0.38,0.55,mCab,0,3.52,-1.15));
-  // Roof spoiler top
-  cab.add(bx(2.35,0.14,2.6,mCab,0,3.5,0.15));
-  // Side aero fairings
-  cab.add(bx(0.12,2.5,2.8,mCab,-1.32,2.6,0.15));
-  cab.add(bx(0.12,2.5,2.8,mCab,1.32,2.6,0.15));
-  // Front face
-  cab.add(bx(2.5,2.3,0.15,mBody,0,1.65,-1.65));
-  // Front bumper
-  cab.add(bx(2.55,0.5,0.35,mChrome,0,0.54,-1.6));
-  cab.add(bx(2.1,0.22,0.28,mFrame,0,0.3,-1.57));
-  // Grille surround
-  cab.add(bx(1.85,0.95,0.1,mChrome,0,1.15,-1.68));
-  // Grille bars
-  for(let i=-4;i<=4;i++) cab.add(bx(0.045,0.88,0.05,mFrame,i*0.2,1.15,-1.7));
-  for(let j=-1;j<=1;j++) cab.add(bx(1.82,0.04,0.05,mFrame,0,1.15+j*0.3,-1.7));
-  // Volvo emblem
-  cab.add(cy(0.22,0.22,0.06,16,mAccent,0,1.05,-1.73,0));
-  // Windscreen (angled)
-  cab.add(bx(2.18,1.05,0.08,mGlass,0,2.25,-1.68,0.15,0,0));
-  // Side windows
-  cab.add(bx(0.07,0.72,1.0,mGlass,-1.27,2.15,-0.5));
-  cab.add(bx(0.07,0.72,1.0,mGlass,1.27,2.15,-0.5));
-  // Rear window
-  cab.add(bx(2.1,0.6,0.07,mGlass,0,2.4,1.62));
-  // Headlights (LED style)
-  cab.add(bx(0.48,0.2,0.09,mLight,-0.85,1.35,-1.7));
-  cab.add(bx(0.48,0.2,0.09,mLight,0.85,1.35,-1.7));
-  // DRL strip
-  cab.add(bx(1.95,0.06,0.07,mLight,0,1.62,-1.7));
-  // Fog lights
-  cab.add(bx(0.2,0.12,0.07,mLight,-0.75,0.46,-1.63));
-  cab.add(bx(0.2,0.12,0.07,mLight,0.75,0.46,-1.63));
-  // Side mirrors (arm + mirror)
-  const lm=new THREE.Group(); lm.add(bx(0.07,0.08,0.4,mCab,0,0,0)); lm.add(bx(0.06,0.3,0.22,mCab,0,-0.18,-0.08)); lm.position.set(-1.35,2.32,-1.0); cab.add(lm);
-  const rm=new THREE.Group(); rm.add(bx(0.07,0.08,0.4,mCab,0,0,0)); rm.add(bx(0.06,0.3,0.22,mCab,0,-0.18,-0.08)); rm.position.set(1.35,2.32,-1.0); cab.add(rm);
-  // Exhaust stacks
-  cab.add(cy(0.075,0.075,1.8,12,mExhaust,-1.05,3.05,0.95,0));
-  cab.add(cy(0.065,0.065,1.8,12,mExhaust,-1.05,3.05,0.72,0));
-  cab.add(cy(0.1,0.075,0.1,12,mChrome,-1.05,3.96,0.95,0));
-  // Steps
-  cab.add(bx(0.52,0.1,0.55,mFrame,-1.17,0.38,-0.82));
-  cab.add(bx(0.52,0.1,0.55,mFrame,1.17,0.38,-0.82));
-  cab.add(bx(0.52,0.1,0.55,mFrame,-1.17,0.68,-0.82));
-  cab.add(bx(0.52,0.1,0.55,mFrame,1.17,0.68,-0.82));
-  // Fuel tanks
-  cab.add(bx(0.28,0.72,1.3,mChrome,-1.2,0.88,0.95));
-  cab.add(bx(0.28,0.72,1.3,mChrome,1.2,0.88,0.95));
-  // Under-cab air dam
-  cab.add(bx(2.2,0.18,0.2,mFrame,0,0.1,-1.4));
-
-  cab.position.z=-5.8;
-  truck.add(cab);
-
-  // === CHASSIS ===
-  truck.add(bx(0.22,0.22,10.5,mFrame,-0.9,0.65,0));
-  truck.add(bx(0.22,0.22,10.5,mFrame,0.9,0.65,0));
-  for(let i=-4;i<=4;i++) truck.add(bx(1.95,0.16,0.2,mFrame,0,0.65,i*1.15));
-  truck.add(cy(0.58,0.58,0.13,24,mChrome,0,0.82,-1.7,0));
-  // Air tanks
-  truck.add(cy(0.18,0.18,0.9,16,mChrome,-0.9,0.9,0.8,Math.PI/2));
-  truck.add(cy(0.18,0.18,0.9,16,mChrome,0.9,0.9,0.8,Math.PI/2));
-
-  // === TRACTOR WHEELS ===
-  truck.add(wheel(-1.3,0.6,-4.8)); truck.add(wheel(1.3,0.6,-4.8));
-  truck.add(wheel(-1.3,0.6,-2.2)); truck.add(wheel(1.3,0.6,-2.2));
-  truck.add(wheel(-1.65,0.6,-2.2)); truck.add(wheel(1.65,0.6,-2.2));
-  truck.add(wheel(-1.3,0.6,-0.5)); truck.add(wheel(1.3,0.6,-0.5));
-  truck.add(wheel(-1.65,0.6,-0.5)); truck.add(wheel(1.65,0.6,-0.5));
-
-  // === STAS GRAIN TRAILER ===
-  const tr=new THREE.Group();
-  // Main hopper body
-  tr.add(bx(2.5,2.7,9.0,mBody,0,2.65,0));
-  // Hopper walls (slight taper sim)
-  tr.add(bx(2.5,0.55,9.0,mBody,0,1.2,0,0.2,0,0));
-  tr.add(bx(2.5,0.55,9.0,mBody,0,1.2,0,-0.2,0,0));
-  // Top cap & lip
-  tr.add(bx(2.56,0.12,9.1,mChrome,0,4.02,0));
-  // Front & rear end walls
-  tr.add(bx(2.5,2.7,0.1,mBody,0,2.65,-4.56));
-  tr.add(bx(2.5,2.7,0.1,mBody,0,2.65,4.56));
-  // Vertical ribs (STAS characteristic)
-  for(let i=-4.2;i<=4.2;i+=0.84){
-    tr.add(bx(0.055,2.72,0.055,mChrome,-1.28,2.65,i));
-    tr.add(bx(0.055,2.72,0.055,mChrome,1.28,2.65,i));
-  }
-  // Horizontal reinforcement bands
-  [1.3,2.0,2.65,3.3,3.9].forEach(y=>{
-    tr.add(bx(2.56,0.07,9.05,mChrome,0,y,0));
-  });
-  // Bottom discharge hatches (3x per side)
-  [-2.2,0,2.2].forEach(z=>{
-    tr.add(bx(0.75,0.16,0.95,mChrome,-0.35,0.56,z));
-  });
-  // Chassis frame
-  tr.add(bx(0.2,0.22,9.4,mFrame,-0.92,0.72,0));
-  tr.add(bx(0.2,0.22,9.4,mFrame,0.92,0.72,0));
-  tr.add(bx(2.0,0.18,9.0,mFrame,0,0.65,0));
-  // Landing gear
-  tr.add(bx(0.12,0.9,0.12,mChrome,-0.78,0.24,-3.8));
-  tr.add(bx(0.12,0.9,0.12,mChrome,0.78,0.24,-3.8));
-  tr.add(bx(1.7,0.1,0.35,mChrome,0,-0.2,-3.8));
-  // Rear lights bar
-  tr.add(bx(0.28,0.22,0.08,mLightR,-1.05,2.15,4.58));
-  tr.add(bx(0.28,0.22,0.08,mLightR,1.05,2.15,4.58));
-  tr.add(bx(0.28,0.14,0.07,mLightR,-1.05,1.85,4.58));
-  tr.add(bx(0.28,0.14,0.07,mLightR,1.05,1.85,4.58));
-  tr.add(bx(0.65,0.07,0.07,mLight,0,1.7,4.58));
-  // Rear bumper
-  tr.add(bx(2.6,0.18,0.22,mChrome,0,0.48,4.6));
-  // STAS branding accents
-  tr.add(bx(2.52,0.28,0.08,mAccent,0,0.95,-4.58));
-  tr.add(bx(2.52,0.28,0.08,mAccent,0,0.95,4.58));
-  // Mudflaps
-  tr.add(bx(0.06,0.55,0.7,mBody,-1.3,0.35,4.2));
-  tr.add(bx(0.06,0.55,0.7,mBody,1.3,0.35,4.2));
-  // Air hoses
-  tr.add(cy(0.04,0.04,0.5,8,mExhaust,-0.3,0.9,-4.6,Math.PI/2));
-  tr.add(cy(0.04,0.04,0.5,8,mExhaust,0.3,0.9,-4.6,Math.PI/2));
-
-  // Trailer wheels (triaxle)
-  [[1.6,0.6],[2.9,0.6],[4.2,0.6]].forEach(([z,y])=>{
-    tr.add(wheel(-1.28,y,z)); tr.add(wheel(1.28,y,z));
-  });
-
-  tr.position.z=4.2;
-  truck.add(tr);
-
-  truck.position.set(0,0,-1.2);
-
-  // === CONTROLS ===
-  let autoRot=true, dragging=false, prevX=0, prevY=0;
-  let rotY=0.4, rotX=0.1, tgtY=0.4, tgtX=0.1;
-
-  const hint=document.getElementById('viewer-hint');
-  setTimeout(()=>hint.style.opacity='0',4000);
-
-  wrapper.addEventListener('mousedown',e=>{dragging=true;autoRot=false;prevX=e.clientX;prevY=e.clientY;hint.style.opacity='0';});
-  window.addEventListener('mouseup',()=>dragging=false);
-  window.addEventListener('mousemove',e=>{
-    if(!dragging)return;
-    tgtY+=(e.clientX-prevX)*0.011; tgtX+=(e.clientY-prevY)*0.007;
-    tgtX=Math.max(-0.55,Math.min(0.65,tgtX));
-    prevX=e.clientX; prevY=e.clientY;
-  });
-  wrapper.addEventListener('touchstart',e=>{dragging=true;autoRot=false;prevX=e.touches[0].clientX;prevY=e.touches[0].clientY;},{passive:true});
-  window.addEventListener('touchend',()=>dragging=false);
-  window.addEventListener('touchmove',e=>{
-    if(!dragging)return;
-    tgtY+=(e.touches[0].clientX-prevX)*0.011; tgtX+=(e.touches[0].clientY-prevY)*0.007;
-    tgtX=Math.max(-0.55,Math.min(0.65,tgtX));
-    prevX=e.touches[0].clientX; prevY=e.touches[0].clientY;
-  },{passive:true});
-  wrapper.addEventListener('wheel',e=>{
-    camera.position.multiplyScalar(1+e.deltaY*0.001);
-    camera.position.clampLength(9,35);
-  },{passive:true});
-
-  window.selectTruck=function(idx,btn){
-    document.querySelectorAll('.truck-sel-btn').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    autoRot=true; tgtY=rotY+Math.PI*0.6*idx;
-  };
-
-  let t=0;
-  function animate(){
-    requestAnimationFrame(animate); t+=0.007;
-    if(autoRot) tgtY+=0.003;
-    rotY+=(tgtY-rotY)*0.055; rotX+=(tgtX-rotX)*0.055;
-    truck.rotation.y=rotY; truck.rotation.x=rotX;
-    truck.position.y=Math.sin(t)*0.05;
-    cyan.position.x=Math.sin(t*0.65)*7; cyan.position.z=Math.cos(t*0.65)*7;
-    cyan2.position.x=Math.cos(t*0.5)*5; cyan2.position.z=Math.sin(t*0.5)*5;
-    renderer.render(scene,camera);
-  }
-  animate();
-
-  window.addEventListener('resize',()=>{
-    const W2=wrapper.clientWidth,H2=wrapper.clientHeight;
-    camera.aspect=W2/H2; camera.updateProjectionMatrix();
-    renderer.setSize(W2,H2);
-  });
+window.addEventListener('resize',()=>{
+  const W2=wrap.clientWidth,H2=wrap.clientHeight;
+  camera.aspect=W2/H2;camera.updateProjectionMatrix();renderer.setSize(W2,H2);
+});
 })();
 </script>
 </body>
