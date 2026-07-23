@@ -8,6 +8,44 @@
 <meta name="format-detection" content="telephone=no">
 <title>SpeedEX - Водій категорії B на бус</title>
 <meta name="description" content="SpeedEX шукає водіїв категорії B на бус. Заповни анкету - зателефонуємо протягом дня.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "JobPosting",
+  "title": "Водій категорії B на бус",
+  "description": "SpeedEX шукає водіїв категорії B на бус для роботи в Україні. Підбір здійснюється безкоштовно для водія, зателефонуємо протягом дня після заповнення анкети.",
+  "identifier": {
+    "@type": "PropertyValue",
+    "name": "SpeedEX Transportation",
+    "value": "speedex-b-van-001"
+  },
+  "datePosted": "2026-07-23",
+  "validThrough": "2026-09-23",
+  "employmentType": "FULL_TIME",
+  "hiringOrganization": {
+    "@type": "Organization",
+    "name": "SpeedEX Transportation",
+    "sameAs": "https://t.me/speedex_transportation"
+  },
+  "jobLocation": {
+    "@type": "Place",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "UA"
+    }
+  },
+  "baseSalary": {
+    "@type": "MonetaryAmount",
+    "currency": "UAH",
+    "value": {
+      "@type": "QuantitativeValue",
+      "minValue": 20000,
+      "maxValue": 35000,
+      "unitText": "MONTH"
+    }
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -280,6 +318,46 @@
 
   .field.has-error input, .field.has-error select{
     border-color:var(--danger);
+  }
+
+  .chip-group{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .chip{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:56px;
+    padding:12px 18px;
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:10px;
+    color:var(--text);
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    transition:border-color .15s, box-shadow .15s, background .15s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .chip input{
+    position:absolute;
+    opacity:0;
+    width:1px;
+    height:1px;
+    pointer-events:none;
+  }
+  .chip.is-checked{
+    border-color:var(--blue);
+    background:linear-gradient(135deg,rgba(47,127,255,.25),rgba(47,127,255,.08));
+    box-shadow:0 0 0 3px rgba(47,127,255,.18);
+  }
+  .field.has-error .chip-group{
+    border-radius:10px;
+    box-shadow:0 0 0 1px var(--danger);
+    padding:2px;
   }
 
   .error{
@@ -566,27 +644,36 @@
             <span class="group-label">Досвід керування</span>
           </div>
 
-          <div class="row-2">
-            <div class="field">
-              <label for="category">Категорія прав</label>
-              <select id="category" name="category">
-                <option value="B" selected>B</option>
-                <option value="C">C</option>
-                <option value="CE">CE</option>
-              </select>
+          <div class="field">
+            <label>Категорія прав (можна обрати декілька)</label>
+            <div class="chip-group" id="categoryGroup">
+              <label class="chip is-checked">
+                <input type="checkbox" name="category" value="B" checked>
+                <span>B</span>
+              </label>
+              <label class="chip">
+                <input type="checkbox" name="category" value="C">
+                <span>C</span>
+              </label>
+              <label class="chip">
+                <input type="checkbox" name="category" value="CE">
+                <span>CE</span>
+              </label>
             </div>
-            <div class="field">
-              <label for="experience">Стаж водіння</label>
-              <select id="experience" name="experience">
-                <option value="" disabled selected>Обери...</option>
-                <option value="no-exp">Лише отримав права</option>
-                <option value="lt1">До 1 року</option>
-                <option value="1-3">1-3 роки</option>
-                <option value="3-5">3-5 років</option>
-                <option value="5+">5+ років</option>
-              </select>
-              <span class="error" data-for="experience"></span>
-            </div>
+            <span class="error" data-for="category"></span>
+          </div>
+
+          <div class="field">
+            <label for="experience">Стаж водіння</label>
+            <select id="experience" name="experience">
+              <option value="" disabled selected>Обери...</option>
+              <option value="no-exp">Лише отримав права</option>
+              <option value="lt1">До 1 року</option>
+              <option value="1-3">1-3 роки</option>
+              <option value="3-5">3-5 років</option>
+              <option value="5+">5+ років</option>
+            </select>
+            <span class="error" data-for="experience"></span>
           </div>
 
           <div class="field">
@@ -1439,6 +1526,20 @@ document.addEventListener('DOMContentLoaded', function () {
   var successState = document.getElementById('successState');
   var successMsg = document.getElementById('successMsg');
 
+  var categoryGroup = document.getElementById('categoryGroup');
+  if (categoryGroup) {
+    categoryGroup.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        cb.closest('.chip').classList.toggle('is-checked', cb.checked);
+      });
+    });
+  }
+
+  function getSelectedCategories(formEl) {
+    return Array.prototype.slice.call(formEl.querySelectorAll('input[name="category"]:checked'))
+      .map(function (cb) { return cb.value; });
+  }
+
   function setError(fieldName, message) {
     var errorEl = form.querySelector('.error[data-for="' + fieldName + '"]');
     var field = form.querySelector('[name="' + fieldName + '"]');
@@ -1475,6 +1576,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!data.get('vehicle')) { setError('vehicle', 'Обери варіант'); valid = false; }
     else { setError('vehicle', ''); }
 
+    if (getSelectedCategories(form).length === 0) { setError('category', 'Обери хоча б одну категорію'); valid = false; }
+    else { setError('category', ''); }
+
     return valid;
   }
 
@@ -1497,14 +1601,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var vehicleValue = data.get('vehicle');
     var vehicleText = vehicleLabels[vehicleValue] || vehicleValue || '';
+    var categoriesText = getSelectedCategories(form).join(', ');
 
     var message =
-      "<b>Нова заявка - водій категорії " + escapeHtml(data.get('category')) + "</b>\n\n" +
+      "<b>Нова заявка - водій категорії " + escapeHtml(categoriesText) + "</b>\n\n" +
       "Ім'я та Прізвище: " + escapeHtml(data.get('fullname')) + "\n" +
       "Вік: " + escapeHtml(data.get('age')) + "\n" +
       "Номер телефону: " + escapeHtml(data.get('phone')) + "\n" +
       "Місто проживання: " + escapeHtml(data.get('city')) + "\n" +
-      "Категорія прав: " + escapeHtml(data.get('category')) + "\n" +
+      "Категорія прав: " + escapeHtml(categoriesText) + "\n" +
       "Стаж водіння: " + escapeHtml(experienceLabels[data.get('experience')] || data.get('experience')) + "\n" +
       "На чому їздив: " + escapeHtml(vehicleText);
 
