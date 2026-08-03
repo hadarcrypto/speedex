@@ -134,6 +134,12 @@
     margin:0 0 26px;
   }
 
+  /* Заголовок анкети кандидата — по центру, без надзаголовка й підпису */
+  h2.form-title{
+    text-align:center;
+    margin:0 0 26px;
+  }
+
   .road-divider{
     height:2px;
     background-image:repeating-linear-gradient(to right, var(--blue) 0 14px, transparent 14px 26px);
@@ -325,6 +331,28 @@
     flex-wrap:wrap;
     gap:10px;
   }
+  /* компактні чипи для довгих списків (країни, причепи, мови) */
+  .chip-group.compact .chip{
+    min-width:0;
+    padding:9px 13px;
+    font-size:13.5px;
+    font-weight:600;
+  }
+  .age-hint{
+    margin:2px 0 0;
+    font-size:13px;
+    font-weight:600;
+    color:var(--blue);
+  }
+
+  /* необов'язкове поле */
+  .opt{
+    font-weight:500;
+    color:var(--text-muted);
+    font-size:12px;
+    letter-spacing:0;
+    text-transform:none;
+  }
   .chip{
     position:relative;
     display:inline-flex;
@@ -402,7 +430,7 @@
   /* ── TAB NAVIGATION ── */
   .tab-nav{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
+    grid-template-columns:repeat(2,1fr);
     border-bottom:1px solid var(--border);
     background:var(--surface);
     position:-webkit-sticky;
@@ -585,8 +613,6 @@
   <nav class="tab-nav" role="tablist">
     <button class="tab-btn active" role="tab" data-tab="work" aria-selected="true">Потрібна<br>робота</button>
     <button class="tab-btn" role="tab" data-tab="driver" aria-selected="false">Потрібен<br>водій</button>
-    <button class="tab-btn" role="tab" data-tab="cargo" aria-selected="false">Потрібен<br>вантаж</button>
-    <button class="tab-btn" role="tab" data-tab="license" aria-selected="false">Потрібні<br>права</button>
   </nav>
 
   <main>
@@ -594,42 +620,95 @@
     <!-- TAB: Потрібна робота -->
     <div class="tab-panel active" id="panel-work">
     <section id="form" class="content">
-      <p class="eyebrow">Анкета кандидата</p>
-      <h2>Розкажіть трохи про себе</h2>
-      <p class="sub">Заповніть форму - передзвонимо протягом дня.</p>
+      <h2 class="form-title">Розкажіть про себе</h2>
 
       <form id="driverForm" novalidate>
 
         <div class="group">
           <div class="group-head">
-            <span class="icon-badge">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="#fff" stroke-width="1.8"/><path d="M5 20c0-3.8 3.1-6 7-6s7 2.2 7 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </span>
-            <span class="group-label">Особисті дані</span>
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="#fff" stroke-width="1.8"/><path d="M5 20c0-3.8 3.1-6 7-6s7 2.2 7 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="group-label">Контакти</span>
           </div>
 
           <div class="field">
-            <label for="fullname">Ім'я та прізвище</label>
-            <input type="text" id="fullname" name="fullname" placeholder="Олександр Петренко" autocomplete="name">
-            <span class="error" data-for="fullname"></span>
-          </div>
-
-          <div class="row-2">
-            <div class="field">
-              <label for="age">Вік</label>
-              <input type="number" id="age" name="age" min="16" max="75" placeholder="24" inputmode="numeric">
-              <span class="error" data-for="age"></span>
-            </div>
-            <div class="field">
-              <label for="phone">Номер телефону</label>
-              <input type="tel" id="phone" name="phone" placeholder="+380 XX XXX XX XX" autocomplete="tel">
-              <span class="error" data-for="phone"></span>
-            </div>
+            <label for="lastname">Прізвище</label>
+            <input type="text" id="lastname" name="lastname" placeholder="Петренко" autocomplete="family-name">
+            <span class="error" data-for="lastname"></span>
           </div>
 
           <div class="field">
-            <label for="city">Місто проживання</label>
-            <input type="text" id="city" name="city" placeholder="Закарпатська область / Ужгород" autocomplete="address-level2">
+            <label for="firstname">Ім'я</label>
+            <input type="text" id="firstname" name="firstname" placeholder="Олександр" autocomplete="given-name">
+            <span class="error" data-for="firstname"></span>
+          </div>
+
+          <div class="field">
+            <label for="patronymic">По батькові</label>
+            <input type="text" id="patronymic" name="patronymic" placeholder="Іванович" autocomplete="additional-name">
+            <span class="error" data-for="patronymic"></span>
+          </div>
+
+          <div class="field">
+            <label for="phone">Номер телефону</label>
+            <input type="tel" id="phone" name="phone" placeholder="+380 XX XXX XX XX" autocomplete="tel">
+            <span class="error" data-for="phone"></span>
+          </div>
+
+          <div class="field">
+            <label>Де вам зручніше спілкуватись</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="radio" name="messenger" value="Дзвінок"><span>Дзвінок</span></label>
+              <label class="chip"><input type="radio" name="messenger" value="Viber"><span>Viber</span></label>
+              <label class="chip"><input type="radio" name="messenger" value="Telegram"><span>Telegram</span></label>
+              <label class="chip"><input type="radio" name="messenger" value="WhatsApp"><span>WhatsApp</span></label>
+            </div>
+            <span class="error" data-for="messenger"></span>
+          </div>
+
+          <div class="field">
+            <label for="birthdate">Дата народження</label>
+            <input type="date" id="birthdate" name="birthdate" min="1950-01-01" max="2009-12-31">
+            <p class="age-hint" id="ageHint" hidden></p>
+            <span class="error" data-for="birthdate"></span>
+          </div>
+
+          <div class="field">
+            <label for="region">Область проживання</label>
+            <select id="region" name="region">
+              <option value="" disabled selected>Обери...</option>
+              <option>Закарпатська</option>
+              <option>Львівська</option>
+              <option>Івано-Франківська</option>
+              <option>Чернівецька</option>
+              <option>Тернопільська</option>
+              <option>Волинська</option>
+              <option>Рівненська</option>
+              <option>Хмельницька</option>
+              <option>Вінницька</option>
+              <option>Житомирська</option>
+              <option>Київська</option>
+              <option>м. Київ</option>
+              <option>Черкаська</option>
+              <option>Кіровоградська</option>
+              <option>Полтавська</option>
+              <option>Сумська</option>
+              <option>Чернігівська</option>
+              <option>Одеська</option>
+              <option>Миколаївська</option>
+              <option>Херсонська</option>
+              <option>Дніпропетровська</option>
+              <option>Запорізька</option>
+              <option>Харківська</option>
+              <option>Донецька</option>
+              <option>Луганська</option>
+              <option>За кордоном</option>
+            </select>
+            <span class="error" data-for="region"></span>
+          </div>
+
+          <div class="field">
+            <label for="city">Місто або село</label>
+            <input type="text" id="city" name="city" placeholder="Ужгород" autocomplete="address-level2">
             <span class="error" data-for="city"></span>
           </div>
         </div>
@@ -638,58 +717,423 @@
 
         <div class="group">
           <div class="group-head">
-            <span class="icon-badge">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M3 16V9a1 1 0 0 1 1-1h9l4 4h2a1 1 0 0 1 1 1v3" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="7.5" cy="17" r="1.6" stroke="#fff" stroke-width="1.6"/><circle cx="16.5" cy="17" r="1.6" stroke="#fff" stroke-width="1.6"/><path d="M3 16h1.9M9.1 16h7.4" stroke="#fff" stroke-width="1.6"/></svg>
-            </span>
-            <span class="group-label">Досвід керування</span>
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#fff" stroke-width="1.7"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <span class="group-label">Документи</span>
           </div>
 
           <div class="field">
             <label>Категорія прав (можна обрати декілька)</label>
-            <div class="chip-group" id="categoryGroup">
-              <label class="chip is-checked">
-                <input type="checkbox" name="category" value="B" checked>
-                <span>B</span>
-              </label>
-              <label class="chip">
-                <input type="checkbox" name="category" value="C">
-                <span>C</span>
-              </label>
-              <label class="chip">
-                <input type="checkbox" name="category" value="CE">
-                <span>CE</span>
-              </label>
+            <div class="chip-group">
+              <label class="chip"><input type="checkbox" name="category" value="B"><span>B</span></label>
+              <label class="chip"><input type="checkbox" name="category" value="C"><span>C</span></label>
+              <label class="chip"><input type="checkbox" name="category" value="CE"><span>CE</span></label>
+              <label class="chip"><input type="checkbox" name="category" value="D"><span>D</span></label>
             </div>
             <span class="error" data-for="category"></span>
           </div>
 
           <div class="field">
-            <label for="experience">Стаж водіння</label>
-            <select id="experience" name="experience">
-              <option value="" disabled selected>Обери...</option>
-              <option value="no-exp">Лише отримав права</option>
-              <option value="lt1">До 1 року</option>
-              <option value="1-3">1-3 роки</option>
-              <option value="3-5">3-5 років</option>
-              <option value="5+">5+ років</option>
-            </select>
-            <span class="error" data-for="experience"></span>
+            <label>Картка водія (тахографічна)</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="radio" name="dcard" value="Є"><span>Є</span></label>
+              <label class="chip"><input type="radio" name="dcard" value="Немає"><span>Немає</span></label>
+              <label class="chip"><input type="radio" name="dcard" value="Оформлюю"><span>Оформлюю</span></label>
+            </div>
+            <span class="error" data-for="dcard"></span>
           </div>
 
           <div class="field">
-            <label for="vehicle">На чому їздив</label>
-            <select id="vehicle" name="vehicle">
+            <label>Код 95</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="radio" name="code95" value="Є"><span>Є</span></label>
+              <label class="chip"><input type="radio" name="code95" value="Немає"><span>Немає</span></label>
+              <label class="chip"><input type="radio" name="code95" value="Оформлюю"><span>Оформлюю</span></label>
+            </div>
+            <span class="error" data-for="code95"></span>
+          </div>
+
+          <div class="field">
+            <label>Закордонний біометричний паспорт</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="radio" name="passport" value="Є"><span>Є</span></label>
+              <label class="chip"><input type="radio" name="passport" value="Немає"><span>Немає</span></label>
+              <label class="chip"><input type="radio" name="passport" value="Оформлюю"><span>Оформлюю</span></label>
+            </div>
+            <span class="error" data-for="passport"></span>
+          </div>
+
+          <div class="field">
+            <label>Віза або дозвіл на роботу в ЄС</label>
+            <select id="visa" name="visa">
               <option value="" disabled selected>Обери...</option>
-              <option value="car">Легкові автомобілі</option>
-              <option value="van">Буси, мікроавтобуси</option>
-              <option value="truck">П'ятитонки, Десятитонки</option>
-              <option value="trailer">Тягач з напівпричепом</option>
+              <option>Немає</option>
+              <option>Шенген туристична</option>
+              <option>Національна віза D — Польща</option>
+              <option>Національна віза D — Литва</option>
+              <option>Карта побиту — Польща</option>
+              <option>Карта побиту — Литва</option>
+              <option>Інша країна ЄС</option>
+              <option>Паспорт ЄС</option>
             </select>
-            <span class="error" data-for="vehicle"></span>
+            <span class="error" data-for="visa"></span>
+          </div>
+
+          <div class="field">
+            <label>ADR (небезпечні вантажі)</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="radio" name="adr" value="Немає"><span>Немає</span></label>
+              <label class="chip"><input type="radio" name="adr" value="Є"><span>Є</span></label>
+              <label class="chip"><input type="radio" name="adr" value="Оформлюю"><span>Оформлюю</span></label>
+            </div>
+            <span class="error" data-for="adr"></span>
           </div>
         </div>
 
-        <button type="submit" class="btn-submit">Надіслати заявку</button>
+        <div class="road-divider"></div>
+
+        <div class="group">
+          <div class="group-head">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+            <span class="group-label">Виїзд за кордон</span>
+          </div>
+
+          <div class="field">
+            <label>Статус військового обліку</label>
+            <select id="mil" name="mil">
+              <option value="" disabled selected>Обери...</option>
+              <option>Військовозобов'язаний</option>
+              <option>Знятий з обліку</option>
+              <option>Не підлягає призову</option>
+              <option>Обмежено придатний</option>
+              <option>Жінка</option>
+            </select>
+            <span class="error" data-for="mil"></span>
+          </div>
+
+          <div class="field">
+            <label>Відстрочка або бронювання</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="radio" name="defer" value="Є"><span>Є</span></label>
+              <label class="chip"><input type="radio" name="defer" value="Немає"><span>Немає</span></label>
+              <label class="chip"><input type="radio" name="defer" value="Оформлюється"><span>Оформлюється</span></label>
+            </div>
+            <span class="error" data-for="defer"></span>
+          </div>
+
+          <div class="field">
+            <label>Дозвіл на виїзд за кордон</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="radio" name="exit" value="Є"><span>Є</span></label>
+              <label class="chip"><input type="radio" name="exit" value="Немає"><span>Немає</span></label>
+              <label class="chip"><input type="radio" name="exit" value="Не потрібен"><span>Не потрібен</span></label>
+            </div>
+            <span class="error" data-for="exit"></span>
+          </div>
+        </div>
+
+        <div class="road-divider"></div>
+
+        <div class="group">
+          <div class="group-head">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M3 16V9a1 1 0 0 1 1-1h9l4 4h2a1 1 0 0 1 1 1v3" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="7.5" cy="17" r="1.6" stroke="#fff" stroke-width="1.6"/><circle cx="16.5" cy="17" r="1.6" stroke="#fff" stroke-width="1.6"/><path d="M3 16h1.9M9.1 16h7.4" stroke="#fff" stroke-width="1.6"/></svg></span>
+            <span class="group-label">Досвід роботи</span>
+          </div>
+
+          <div class="field">
+            <label>Стаж керування вантажівкою</label>
+            <select id="expTotal" name="expTotal">
+              <option value="" disabled selected>Обери...</option>
+              <option>Лише отримав права</option>
+              <option>До 1 року</option>
+              <option>1-3 роки</option>
+              <option>3-5 років</option>
+              <option>5-10 років</option>
+              <option>10+ років</option>
+            </select>
+            <span class="error" data-for="expTotal"></span>
+          </div>
+
+          <div class="field">
+            <label>Стаж міжнародних рейсів</label>
+            <select id="expIntl" name="expIntl">
+              <option value="" disabled selected>Обери...</option>
+              <option>Не було</option>
+              <option>До 1 року</option>
+              <option>1-3 роки</option>
+              <option>3-5 років</option>
+              <option>5+ років</option>
+            </select>
+            <span class="error" data-for="expIntl"></span>
+          </div>
+
+          <div class="field">
+            <label>Країни, де вже їздив</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="checkbox" name="countries" value="Польща"><span>Польща</span></label>
+              <label class="chip"><input type="checkbox" name="countries" value="Німеччина"><span>Німеччина</span></label>
+              <label class="chip"><input type="checkbox" name="countries" value="Литва"><span>Литва</span></label>
+              <label class="chip"><input type="checkbox" name="countries" value="Чехія"><span>Чехія</span></label>
+              <label class="chip"><input type="checkbox" name="countries" value="Словаччина"><span>Словаччина</span></label>
+              <label class="chip"><input type="checkbox" name="countries" value="Угорщина"><span>Угорщина</span></label>
+              <label class="chip"><input type="checkbox" name="countries" value="Румунія"><span>Румунія</span></label>
+              <label class="chip"><input type="checkbox" name="countries" value="Франція"><span>Франція</span></label>
+              <label class="chip"><input type="checkbox" name="countries" value="Італія"><span>Італія</span></label>
+              <label class="chip"><input type="checkbox" name="countries" value="Бенілюкс"><span>Бенілюкс</span></label>
+              <label class="chip"><input type="checkbox" name="countries" value="Іспанія"><span>Іспанія</span></label>
+              <label class="chip"><input type="checkbox" name="countries" value="Скандинавія"><span>Скандинавія</span></label>
+              <label class="chip"><input type="checkbox" name="countries" value="Австрія"><span>Австрія</span></label>
+              <label class="chip"><input type="checkbox" name="countries" value="Балкани"><span>Балкани</span></label>
+                          <label class="chip"><input type="checkbox" name="countries" value="Не їздив за кордон" data-exclusive="1"><span>Не їздив за кордон</span></label>
+</div>
+            <span class="error" data-for="countries"></span>
+          </div>
+
+          <div class="field">
+            <label>З якими причепами працював</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="checkbox" name="trailers" value="Тент"><span>Тент</span></label>
+              <label class="chip"><input type="checkbox" name="trailers" value="Рефрижератор"><span>Рефрижератор</span></label>
+              <label class="chip"><input type="checkbox" name="trailers" value="Цистерна"><span>Цистерна</span></label>
+              <label class="chip"><input type="checkbox" name="trailers" value="Самоскид"><span>Самоскид</span></label>
+              <label class="chip"><input type="checkbox" name="trailers" value="Контейнер"><span>Контейнер</span></label>
+              <label class="chip"><input type="checkbox" name="trailers" value="Автовоз"><span>Автовоз</span></label>
+              <label class="chip"><input type="checkbox" name="trailers" value="Платформа"><span>Платформа</span></label>
+              <label class="chip"><input type="checkbox" name="trailers" value="Негабарит"><span>Негабарит</span></label>
+              <label class="chip"><input type="checkbox" name="trailers" value="Зерновоз"><span>Зерновоз</span></label>
+                          <label class="chip"><input type="checkbox" name="trailers" value="Не працював" data-exclusive="1"><span>Не працював</span></label>
+</div>
+            <span class="error" data-for="trailers"></span>
+          </div>
+
+          <div class="field">
+            <label>Марки тягачів</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="checkbox" name="brands" value="Scania"><span>Scania</span></label>
+              <label class="chip"><input type="checkbox" name="brands" value="Volvo"><span>Volvo</span></label>
+              <label class="chip"><input type="checkbox" name="brands" value="DAF"><span>DAF</span></label>
+              <label class="chip"><input type="checkbox" name="brands" value="MAN"><span>MAN</span></label>
+              <label class="chip"><input type="checkbox" name="brands" value="Mercedes"><span>Mercedes</span></label>
+              <label class="chip"><input type="checkbox" name="brands" value="Renault"><span>Renault</span></label>
+              <label class="chip"><input type="checkbox" name="brands" value="Iveco"><span>Iveco</span></label>
+                          <label class="chip"><input type="checkbox" name="brands" value="Не працював" data-exclusive="1"><span>Не працював</span></label>
+</div>
+            <span class="error" data-for="brands"></span>
+          </div>
+
+          <div class="field">
+            <label>Досвід із тахографом</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="radio" name="tacho" value="Немає"><span>Немає</span></label>
+              <label class="chip"><input type="radio" name="tacho" value="Аналоговий"><span>Аналоговий</span></label>
+              <label class="chip"><input type="radio" name="tacho" value="Цифровий"><span>Цифровий</span></label>
+              <label class="chip"><input type="radio" name="tacho" value="Смарт"><span>Смарт</span></label>
+            </div>
+            <span class="error" data-for="tacho"></span>
+          </div>
+
+          <div class="field">
+            <label>Скільки готовий бути в рейсі без повернення</label>
+            <select id="tripLen" name="tripLen">
+              <option value="" disabled selected>Обери...</option>
+              <option>До 2 тижнів</option>
+              <option>1 місяць</option>
+              <option>2 місяці</option>
+              <option>3 місяці й більше</option>
+            </select>
+            <span class="error" data-for="tripLen"></span>
+          </div>
+        </div>
+
+        <div class="road-divider"></div>
+
+        <div class="group">
+          <div class="group-head">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="2" stroke="#fff" stroke-width="1.7"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M3 12h18" stroke="#fff" stroke-width="1.7"/></svg></span>
+            <span class="group-label">Попереднє місце роботи</span>
+          </div>
+
+          <div class="field">
+            <label>Чи працювали раніше водієм за наймом</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="radio" name="worked" value="Так"><span>Так</span></label>
+              <label class="chip"><input type="radio" name="worked" value="Ні, ще не працював"><span>Ні, ще не працював</span></label>
+            </div>
+            <span class="error" data-for="worked"></span>
+          </div>
+
+          <div id="prevJobDetails" hidden>
+            <div class="field">
+              <label for="prevCompany">Остання компанія</label>
+              <input type="text" id="prevCompany" name="prevCompany" placeholder="Назва компанії або ПІБ приватника">
+              <span class="error" data-for="prevCompany"></span>
+            </div>
+
+            <div class="field">
+              <label for="prevDuration">Скільки там пропрацювали</label>
+              <select id="prevDuration" name="prevDuration">
+                <option value="" disabled selected>Обери...</option>
+                <option>Менше 3 місяців</option>
+                <option>3-6 місяців</option>
+                <option>6-12 місяців</option>
+                <option>1-2 роки</option>
+                <option>2-5 років</option>
+                <option>Більше 5 років</option>
+              </select>
+              <span class="error" data-for="prevDuration"></span>
+            </div>
+
+            <div class="field">
+              <label for="leaveReason">Причина звільнення</label>
+              <select id="leaveReason" name="leaveReason">
+                <option value="" disabled selected>Обери...</option>
+                <option>Затримки або невиплата зарплати</option>
+                <option>Низька оплата</option>
+                <option>Мало рейсів, простої</option>
+                <option>Поганий стан техніки</option>
+                <option>Важкі умови, переробки</option>
+                <option>Конфлікт із керівництвом</option>
+                <option>Компанія закрилась</option>
+                <option>Скорочення</option>
+                <option>Сімейні обставини</option>
+                <option>Переїзд</option>
+                <option>Ще працюю там</option>
+                <option>Інше</option>
+              </select>
+              <span class="error" data-for="leaveReason"></span>
+            </div>
+
+            <div class="field">
+              <label for="prevContact">Контакт попереднього роботодавця <span class="opt">— якщо є</span></label>
+              <input type="tel" id="prevContact" name="prevContact" placeholder="+380 XX XXX XX XX">
+            </div>
+          </div>
+        </div>
+
+        <div class="road-divider"></div>
+
+        <div class="group">
+          <div class="group-head">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#fff" stroke-width="1.7"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.6h-3a1.8 1.8 0 0 0 0 3.6h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            <span class="group-label">Умови роботи</span>
+          </div>
+
+          <div class="field">
+            <label>Де хочете працювати</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="radio" name="base" value="База в Україні"><span>База в Україні</span></label>
+              <label class="chip"><input type="radio" name="base" value="База в Польщі"><span>База в Польщі</span></label>
+              <label class="chip"><input type="radio" name="base" value="База в Литві"><span>База в Литві</span></label>
+              <label class="chip"><input type="radio" name="base" value="Без різниці"><span>Без різниці</span></label>
+            </div>
+            <span class="error" data-for="base"></span>
+          </div>
+
+          <div class="field">
+            <label>Очікувана зарплата</label>
+            <select id="salary" name="salary">
+              <option value="" disabled selected>Обери...</option>
+              <option>до €1200</option>
+              <option>€1200-1500</option>
+              <option>€1500-1800</option>
+              <option>€1800-2100</option>
+              <option>€2100-2500</option>
+              <option>€2500+</option>
+              <option>Готовий обговорити</option>
+            </select>
+            <span class="error" data-for="salary"></span>
+          </div>
+
+          <div class="field">
+            <label>Коли готові вийти на роботу</label>
+            <select id="startDate" name="startDate">
+              <option value="" disabled selected>Обери...</option>
+              <option>Одразу</option>
+              <option>Протягом тижня</option>
+              <option>Протягом 2 тижнів</option>
+              <option>Протягом місяця</option>
+              <option>Поки просто цікавлюсь</option>
+            </select>
+            <span class="error" data-for="startDate"></span>
+          </div>
+
+          <div class="field">
+            <label>Чи потрібне житло на базі</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="radio" name="housing" value="Так"><span>Так</span></label>
+              <label class="chip"><input type="radio" name="housing" value="Ні"><span>Ні</span></label>
+              <label class="chip"><input type="radio" name="housing" value="Не знаю"><span>Не знаю</span></label>
+            </div>
+            <span class="error" data-for="housing"></span>
+          </div>
+
+          <div class="field">
+            <label>Розглядаєте роботу в парі (два водії)</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="radio" name="pair" value="Так"><span>Так</span></label>
+              <label class="chip"><input type="radio" name="pair" value="Ні"><span>Ні</span></label>
+              <label class="chip"><input type="radio" name="pair" value="Без різниці"><span>Без різниці</span></label>
+            </div>
+            <span class="error" data-for="pair"></span>
+          </div>
+        </div>
+
+        <div class="road-divider"></div>
+
+        <div class="group">
+          <div class="group-head">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#fff" stroke-width="1.7"/><path d="M12 11v5.2M12 7.9v.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="group-label">Додатково</span>
+          </div>
+
+          <div class="field">
+            <label>Мови, якими володієте</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="checkbox" name="langs" value="Українська"><span>Українська</span></label>
+              <label class="chip"><input type="checkbox" name="langs" value="Польська"><span>Польська</span></label>
+              <label class="chip"><input type="checkbox" name="langs" value="Англійська"><span>Англійська</span></label>
+              <label class="chip"><input type="checkbox" name="langs" value="Угорська"><span>Угорська</span></label>
+              <label class="chip"><input type="checkbox" name="langs" value="Румунська"><span>Румунська</span></label>
+              <label class="chip"><input type="checkbox" name="langs" value="Німецька"><span>Німецька</span></label>
+            </div>
+            <span class="error" data-for="langs"></span>
+          </div>
+
+          <div class="field">
+            <label>ДТП з вашої вини за останні 3 роки</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="radio" name="crash" value="Не було"><span>Не було</span></label>
+              <label class="chip"><input type="radio" name="crash" value="Було"><span>Було</span></label>
+            </div>
+            <span class="error" data-for="crash"></span>
+          </div>
+
+          <div class="field">
+            <label>Позбавлення прав за останні 3 роки</label>
+            <div class="chip-group compact">
+              <label class="chip"><input type="radio" name="ban" value="Не було"><span>Не було</span></label>
+              <label class="chip"><input type="radio" name="ban" value="Було"><span>Було</span></label>
+            </div>
+            <span class="error" data-for="ban"></span>
+          </div>
+
+          <div class="field">
+            <label>Звідки дізнались про SpeedEX</label>
+            <select id="source" name="source">
+              <option value="" disabled selected>Обери...</option>
+              <option>Telegram</option>
+              <option>OLX</option>
+              <option>Google</option>
+              <option>YouTube</option>
+              <option>Instagram</option>
+              <option>Facebook</option>
+              <option>Порадив знайомий</option>
+              <option>Інше</option>
+            </select>
+            <span class="error" data-for="source"></span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">Надіслати анкету</button>
         <p class="submit-error" id="submitError" hidden>Не вдалося надіслати заявку. Спробуй ще раз або напиши нам напряму.</p>
         <p class="privacy-note">Натискаючи кнопку, ви погоджуєтесь, що ми зв'яжемось з вами за вказаним номером телефону.</p>
       </form>
@@ -842,301 +1286,6 @@
       </div>
     </section>
     </div>
-
-    <!-- TAB: Потрібен вантаж -->
-    <div class="tab-panel" id="panel-cargo">
-    <section class="content">
-      <p class="eyebrow">Заявка перевізника</p>
-      <h2>Знайдемо вантаж<br>під ваш транспорт</h2>
-      <p class="sub">Заповніть форму - зв'яжемось протягом доби.</p>
-
-      <form id="cargoForm" novalidate>
-
-        <!-- Блок 1: Контакт -->
-        <div class="group">
-          <div class="group-head">
-            <span class="icon-badge">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="#fff" stroke-width="1.8"/><path d="M5 20c0-3.8 3.1-6 7-6s7 2.2 7 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </span>
-            <span class="group-label">Ваші дані</span>
-          </div>
-
-          <div class="field">
-            <label for="cargoFullname">Ім'я та прізвище</label>
-            <input type="text" id="cargoFullname" name="cargoFullname" placeholder="Олександр Петренко" autocomplete="name">
-            <span class="error" data-for="cargoFullname"></span>
-          </div>
-
-          <div class="field">
-            <label for="cargoPhone">Контактний номер</label>
-            <input type="tel" id="cargoPhone" name="cargoPhone" placeholder="+380 XX XXX XX XX" autocomplete="tel">
-            <span class="error" data-for="cargoPhone"></span>
-          </div>
-        </div>
-
-        <div class="road-divider"></div>
-
-        <!-- Блок 2: Транспорт -->
-        <div class="group">
-          <div class="group-head">
-            <span class="icon-badge">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M3 16V9a1 1 0 0 1 1-1h9l4 4h2a1 1 0 0 1 1 1v3" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="7.5" cy="17" r="1.6" stroke="#fff" stroke-width="1.6"/><circle cx="16.5" cy="17" r="1.6" stroke="#fff" stroke-width="1.6"/></svg>
-            </span>
-            <span class="group-label">Про транспорт</span>
-          </div>
-
-          <div class="field">
-            <label for="cargoTruckType">Тип транспорту</label>
-            <select id="cargoTruckType" name="cargoTruckType">
-              <option value="" disabled selected>Обери...</option>
-              <option value="van">Бус / Мікроавтобус</option>
-              <option value="truck10">Десятитонка</option>
-              <option value="trailer">Тягач з напівпричепом</option>
-            </select>
-            <span class="error" data-for="cargoTruckType"></span>
-          </div>
-
-          <div class="field">
-            <label for="cargoCabinType">Тип кузова</label>
-            <select id="cargoCabinType" name="cargoCabinType">
-              <option value="" disabled selected>Обери...</option>
-              <option value="tent">Тент</option>
-              <option value="ref">Рефрижератор</option>
-              <option value="krita">Крита</option>
-              <option value="metal">Цільнометал.</option>
-              <option value="izot">Ізотерм</option>
-              <option value="samosk">Самоскид</option>
-              <option value="bort">Бортова</option>
-              <option value="zern">Зерновоз</option>
-              <option value="zern-samosk">Зерновоз-самоскид</option>
-              <option value="manip">Маніпулятор</option>
-              <option value="cement">Цементовіз</option>
-              <option value="cont">Контейнеровіз</option>
-              <option value="benz">Бензовоз</option>
-              <option value="cyst-harch">Цистерна харч.</option>
-              <option value="cyst-izot">Цистерна ізотерм.</option>
-              <option value="cyst-gaz">Цистерна газова</option>
-              <option value="cyst-him">Цистерна хім.</option>
-              <option value="mebl">Мебльовіз</option>
-              <option value="metal-lom">Металовіз (ломовіз)</option>
-              <option value="rulon">Рулоновіз</option>
-              <option value="platform">Платформа</option>
-              <option value="negab">Негабарит</option>
-              <option value="tral">Трал</option>
-              <option value="avtovoz">Автовоз</option>
-              <option value="evak">Евакуатор</option>
-              <option value="borosh">Борошновоз</option>
-              <option value="panel">Панелевіз</option>
-              <option value="truba">Трубовіз</option>
-              <option value="lis">Лісовоз</option>
-              <option value="korm">Кормовіз</option>
-              <option value="maslo">Масловоз</option>
-              <option value="skot">Скотовоз</option>
-              <option value="bitum">Бітумовоз</option>
-              <option value="ptah">Птаховіз</option>
-              <option value="sklo">Скловіз</option>
-              <option value="avtoкран">Автокран</option>
-              <option value="beton">Бетонозмішувач</option>
-              <option value="shchep">Щеповіз</option>
-              <option value="plastic">Цільнопластиковий</option>
-              <option value="vidkr">Відкрита</option>
-              <option value="spec">Спецавто</option>
-              <option value="other">Інше</option>
-            </select>
-            <span class="error" data-for="cargoCabinType"></span>
-          </div>
-
-          <div class="row-2">
-            <div class="field">
-              <label for="cargoModel">Модель</label>
-              <select id="cargoModel" name="cargoModel">
-                <option value="" disabled selected>Спочатку тип</option>
-              </select>
-              <span class="error" data-for="cargoModel"></span>
-            </div>
-            <div class="field">
-              <label for="cargoYear">Рік випуску</label>
-              <input type="number" id="cargoYear" name="cargoYear" min="1990" max="2026" placeholder="2018" inputmode="numeric">
-              <span class="error" data-for="cargoYear"></span>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="cargoCount">Кількість одиниць</label>
-            <select id="cargoCount" name="cargoCount">
-              <option value="" disabled selected>Обери...</option>
-              <option value="1">1 одиниця</option>
-              <option value="2-3">2-3 одиниці</option>
-              <option value="4+">4 і більше</option>
-            </select>
-            <span class="error" data-for="cargoCount"></span>
-          </div>
-        </div>
-
-        <div class="road-divider"></div>
-
-        <!-- Блок 3: Умови -->
-        <div class="group">
-          <div class="group-head">
-            <span class="icon-badge">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"/><path d="M12 7v5l3 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </span>
-            <span class="group-label">Умови роботи</span>
-          </div>
-
-          <div class="field">
-            <label for="cargoRoute">Тип маршруту</label>
-            <select id="cargoRoute" name="cargoRoute">
-              <option value="" disabled selected>Обери...</option>
-              <option value="domestic">Внутрішні рейси (Україна)</option>
-              <option value="ua-eu">Україна - Європа</option>
-              <option value="eu-ua">Європа - Україна</option>
-              <option value="eu">Міжнародні (Європа)</option>
-              <option value="combined">Комбіновані</option>
-            </select>
-            <span class="error" data-for="cargoRoute"></span>
-          </div>
-
-          <div class="field">
-            <label for="cargoRate" id="cargoRateLabel">Мінімальна ставка (грн/км)</label>
-            <input type="number" id="cargoRate" name="cargoRate" placeholder="Оберіть тип транспорту" inputmode="decimal">
-            <span class="rate-hint" id="cargoRateHint"></span>
-          </div>
-        </div>
-
-        <button type="submit" class="btn-submit" id="cargoSubmitBtn">Надіслати заявку</button>
-        <p class="submit-error" id="cargoSubmitError" hidden>Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам напряму.</p>
-        <p class="privacy-note">Натискаючи кнопку, ви погоджуєтесь, що ми зв'яжемось з вами за вказаним номером телефону.</p>
-      </form>
-
-      <div class="success-state" id="cargoSuccessState" hidden>
-        <div class="success-icon">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Заявку отримано</h3>
-        <p id="cargoSuccessMsg">Дякуємо! Зателефонуємо вам протягом доби.</p>
-      </div>
-    </section>
-    </div>
-
-    <!-- TAB: Потрібні права -->
-    <div class="tab-panel" id="panel-license">
-    <section class="content">
-      <p class="eyebrow">Відкриття категорій</p>
-      <h2>Допоможемо отримати<br>права швидко</h2>
-      <p class="sub">Заповніть форму - зв'яжемось протягом доби.</p>
-
-      <form id="licenseForm" novalidate>
-
-        <!-- Блок 1: Контакт -->
-        <div class="group">
-          <div class="group-head">
-            <span class="icon-badge">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="#fff" stroke-width="1.8"/><path d="M5 20c0-3.8 3.1-6 7-6s7 2.2 7 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </span>
-            <span class="group-label">Ваші дані</span>
-          </div>
-
-          <div class="field">
-            <label for="licFullname">Ім'я та прізвище</label>
-            <input type="text" id="licFullname" name="licFullname" placeholder="Олександр Петренко" autocomplete="name">
-            <span class="error" data-for="licFullname"></span>
-          </div>
-
-          <div class="row-2">
-            <div class="field">
-              <label for="licPhone">Контактний номер</label>
-              <input type="tel" id="licPhone" name="licPhone" placeholder="+380 XX XXX XX XX" autocomplete="tel">
-              <span class="error" data-for="licPhone"></span>
-            </div>
-            <div class="field">
-              <label for="licAge">Вік</label>
-              <input type="number" id="licAge" name="licAge" min="16" max="70" placeholder="24" inputmode="numeric">
-              <span class="error" data-for="licAge"></span>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="licCity">Місто / Область</label>
-            <input type="text" id="licCity" name="licCity" placeholder="Закарпатська область / Ужгород" autocomplete="address-level2">
-            <span class="error" data-for="licCity"></span>
-          </div>
-        </div>
-
-        <div class="road-divider"></div>
-
-        <!-- Блок 2: Категорії -->
-        <div class="group">
-          <div class="group-head">
-            <span class="icon-badge">
-              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#fff" stroke-width="1.8"/><path d="M3 10h18" stroke="#fff" stroke-width="1.8"/><path d="M8 15h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </span>
-            <span class="group-label">Категорії прав</span>
-          </div>
-
-          <div class="row-2">
-            <div class="field">
-              <label for="licWant">Хочу відкрити</label>
-              <select id="licWant" name="licWant">
-                <option value="" disabled selected>Обери...</option>
-                <option value="B">B</option>
-                <option value="C">C</option>
-                <option value="CE">CE</option>
-              </select>
-              <span class="error" data-for="licWant"></span>
-            </div>
-            <div class="field">
-              <label for="licHave">Вже маю</label>
-              <select id="licHave" name="licHave">
-                <option value="" disabled selected>Обери...</option>
-                <option value="none">Немає</option>
-                <option value="B">B</option>
-                <option value="C">C</option>
-                <option value="BC">B та C</option>
-              </select>
-              <span class="error" data-for="licHave"></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="road-divider"></div>
-
-        <!-- Блок 3: Терміни -->
-        <div class="group">
-          <div class="group-head">
-            <span class="icon-badge">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"/><path d="M12 7v5l3 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </span>
-            <span class="group-label">Терміни</span>
-          </div>
-
-          <div class="field">
-            <label for="licWhen">Коли хочете розпочати</label>
-            <select id="licWhen" name="licWhen">
-              <option value="" disabled selected>Обери...</option>
-              <option value="asap">Якнайшвидше</option>
-              <option value="month">Цього місяця</option>
-              <option value="info">Просто дізнаюсь ціну</option>
-            </select>
-            <span class="error" data-for="licWhen"></span>
-          </div>
-        </div>
-
-        <button type="submit" class="btn-submit" id="licSubmitBtn">Надіслати заявку</button>
-        <p class="submit-error" id="licSubmitError" hidden>Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам напряму.</p>
-        <p class="privacy-note">Натискаючи кнопку, ви погоджуєтесь, що ми зв'яжемось з вами за вказаним номером телефону.</p>
-      </form>
-
-      <div class="success-state" id="licSuccessState" hidden>
-        <div class="success-icon">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Заявку отримано</h3>
-        <p id="licSuccessMsg">Дякуємо! Зателефонуємо вам протягом доби.</p>
-      </div>
-    </section>
-    </div>
-
   </main>
 
   <footer class="site-footer">
@@ -1170,233 +1319,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  /* ── CARGO FORM (Потрібен вантаж) ── */
-  var cargoForm = document.getElementById('cargoForm');
-  if (cargoForm) {
-
-    /* ── Ставки на 06.07.2026 (паливо БРСМ 71.79 грн/л, курс €=44.56 грн) — оновлювати щотижня ── */
-    /* Базові ставки по типу транспорту + тип маршруту */
-    var RATES_BASE = {
-      van: {
-        domestic: { min: 18, max: 32 },
-        'ua-eu':  { min: 22, max: 36 },
-        'eu-ua':  { min: 22, max: 36 },
-        eu:       { min: 22, max: 40 },
-        combined: { min: 18, max: 36 }
-      },
-      truck10: {
-        domestic: { min: 35, max: 55 },
-        'ua-eu':  { min: 36, max: 53 },
-        'eu-ua':  { min: 36, max: 53 },
-        eu:       { min: 40, max: 58 },
-        combined: { min: 35, max: 55 }
-      },
-      trailer: {
-        domestic: { min: 45, max: 85 },
-        'ua-eu':  { min: 49, max: 67 },
-        'eu-ua':  { min: 49, max: 67 },
-        eu:       { min: 49, max: 71 },
-        combined: { min: 45, max: 71 }
-      }
-    };
-
-    /* Коефіцієнти для типів кузова (множник до базової ставки) */
-    var CABIN_MULTIPLIERS = {
-      'ref':        1.35,  /* Рефрижератор +35% */
-      'cyst-harch': 1.35,  /* Цистерна харч. +35% */
-      'cyst-izot':  1.30,  /* Цистерна ізотерм. +30% */
-      'cyst-gaz':   1.45,  /* Цистерна газова +45% */
-      'cyst-him':   1.50,  /* Цистерна хім. +50% */
-      'tral':       1.80,  /* Трал/Негабарит +80% (мін 70 грн/км) */
-      'negab':      1.80,  /* Негабарит +80% */
-      'avtoкран':   1.60,  /* Автокран +60% */
-      'beton':      1.50,  /* Бетонозмішувач +50% */
-      'bitum':      1.40,  /* Бітумовоз +40% */
-      'benz':       1.40,  /* Бензовоз +40% */
-      'izot':       1.20,  /* Ізотерм +20% */
-      'manip':      1.40,  /* Маніпулятор +40% */
-      'platform':   1.30,  /* Платформа +30% */
-      'panel':      1.30,  /* Панелевіз +30% */
-      'truba':      1.25,  /* Трубовіз +25% */
-      'lis':        1.25,  /* Лісовоз +25% */
-      'zern':       1.00,  /* Зерновоз = базова */
-      'zern-samosk':1.05,  /* Зерновоз-самоскид +5% */
-      'samosk':     1.00,  /* Самоскид = базова */
-      'tent':       1.00,  /* Тент = базова */
-      'krita':      1.00,  /* Крита = базова */
-      'metal':      1.00,  /* Цільнометал = базова */
-      'bort':       0.95,  /* Бортова -5% (найдешевша) */
-      'vidkr':      0.90,  /* Відкрита -10% */
-      'default':    1.00   /* Все інше = базова */
-    };
-
-    function getRates(truckVal, routeVal, cabinVal) {
-      if (!RATES_BASE[truckVal] || !routeVal || !RATES_BASE[truckVal][routeVal]) return null;
-      var base = RATES_BASE[truckVal][routeVal];
-      var mult = CABIN_MULTIPLIERS[cabinVal] || CABIN_MULTIPLIERS['default'];
-      return {
-        min: Math.round(base.min * mult),
-        max: Math.round(base.max * mult)
-      };
-    }
-
-    var MODELS = {
-      van: [
-        'Mercedes-Benz Sprinter','Renault Master','Ford Transit',
-        'Volkswagen Crafter','Fiat Ducato','Peugeot Boxer',
-        'Citroen Jumper','Opel Movano','Iveco Daily','Інше'
-      ],
-      truck10: [
-        'Mercedes-Benz Atego','MAN TGL/TGM','DAF LF',
-        'Iveco Eurocargo','Renault D','Volvo FL/FM',
-        'Scania P/G','Ford Cargo','Інше'
-      ],
-      trailer: [
-        'Volvo FH','Scania R/S','Mercedes-Benz Actros',
-        'DAF XF','MAN TGX','Renault T',
-        'Iveco Stralis/S-Way','Kenworth','Інше'
-      ]
-    };
-
-    var cargoTruckType  = document.getElementById('cargoTruckType');
-    var cargoModel      = document.getElementById('cargoModel');
-    var cargoRate       = document.getElementById('cargoRate');
-    var cargoRateHint   = document.getElementById('cargoRateHint');
-
-    var cargoRoute = document.getElementById('cargoRoute');
-    var cargoCabinSel = document.getElementById('cargoCabinType');
-
-    function updateRateHint() {
-      var truckVal = cargoTruckType.value;
-      var routeVal = cargoRoute.value;
-      var cabinVal = cargoCabinSel ? cargoCabinSel.value : '';
-      var r = getRates(truckVal, routeVal, cabinVal);
-      if (r) {
-        cargoRate.placeholder = 'наприклад: ' + r.min;
-        cargoRateHint.textContent =
-          'Ринок: мін. ' + r.min + ' грн/км - макс. ' + r.max + ' грн/км (станом на 06.07.2026)';
-      } else if (truckVal) {
-        cargoRate.placeholder = 'оберіть маршрут';
-        cargoRateHint.textContent = 'Оберіть тип маршруту для точної підказки';
-      } else {
-        cargoRate.placeholder = 'введіть ставку';
-        cargoRateHint.textContent = '';
-      }
-    }
-
-    cargoRoute.addEventListener('change', updateRateHint);
-    if (cargoCabinSel) cargoCabinSel.addEventListener('change', updateRateHint);
-
-    cargoTruckType.addEventListener('change', function(){
-      var val = cargoTruckType.value;
-
-      /* оновити список моделей */
-      cargoModel.innerHTML = '<option value="" disabled selected>Обери...</option>';
-      if (MODELS[val]) {
-        MODELS[val].forEach(function(m){
-          var opt = document.createElement('option');
-          opt.value = m; opt.textContent = m;
-          cargoModel.appendChild(opt);
-        });
-      }
-
-      /* оновити підказку ставки */
-      updateRateHint();
-    });
-
-    var cargoSuccessState = document.getElementById('cargoSuccessState');
-    var cargoSuccessMsg   = document.getElementById('cargoSuccessMsg');
-    var cargoSubmitError  = document.getElementById('cargoSubmitError');
-    var cargoSubmitBtn    = document.getElementById('cargoSubmitBtn');
-
-    var cargoRouteLabels = {
-      'domestic':'Внутрішні рейси (Україна)',
-      'ua-eu':'Україна - Європа',
-      'eu-ua':'Європа - Україна',
-      'eu':'Міжнародні (Європа)',
-      'combined':'Комбіновані'
-    };
-    var cargoCountLabels = { '1':'1 одиниця','2-3':'2-3 одиниці','4+':'4 і більше' };
-    var cargoTypeLabels  = { 'van':'Бус / Мікроавтобус','truck10':'Десятитонка','trailer':'Тягач з напівпричепом' };
-
-    function setCCargoError(fieldName, message) {
-      var errorEl = cargoForm.querySelector('.error[data-for="' + fieldName + '"]');
-      var field   = cargoForm.querySelector('[name="' + fieldName + '"]');
-      if (errorEl) errorEl.textContent = message || '';
-      if (field) {
-        var wrap = field.closest('.field');
-        if (wrap) wrap.classList.toggle('has-error', !!message);
-      }
-    }
-
-    function validateCargo() {
-      var valid = true;
-      var d = new FormData(cargoForm);
-      if ((d.get('cargoFullname')||'').trim().length < 2){ setCCargoError('cargoFullname','Вкажіть ім\'я'); valid=false; } else setCCargoError('cargoFullname','');
-      var ph = (d.get('cargoPhone')||'').replace(/\D/g,'');
-      if (ph.length < 9){ setCCargoError('cargoPhone','Перевірте номер'); valid=false; } else setCCargoError('cargoPhone','');
-      if (!d.get('cargoTruckType')){ setCCargoError('cargoTruckType','Оберіть варіант'); valid=false; } else setCCargoError('cargoTruckType','');
-      if (!d.get('cargoCabinType')){ setCCargoError('cargoCabinType','Оберіть варіант'); valid=false; } else setCCargoError('cargoCabinType','');
-      if (!d.get('cargoModel')){ setCCargoError('cargoModel','Оберіть варіант'); valid=false; } else setCCargoError('cargoModel','');
-      var yr = parseInt(d.get('cargoYear'),10);
-      if (!yr||yr<1990||yr>2026){ setCCargoError('cargoYear','Вкажіть рік (1990-2026)'); valid=false; } else setCCargoError('cargoYear','');
-      if (!d.get('cargoCount')){ setCCargoError('cargoCount','Оберіть варіант'); valid=false; } else setCCargoError('cargoCount','');
-      if (!d.get('cargoRoute')){ setCCargoError('cargoRoute','Оберіть варіант'); valid=false; } else setCCargoError('cargoRoute','');
-      return valid;
-    }
-
-    cargoForm.addEventListener('submit', function(e){
-      e.preventDefault();
-      if (!validateCargo()){
-        var firstErr = cargoForm.querySelector('.has-error');
-        if (firstErr) firstErr.scrollIntoView({behavior:'smooth',block:'center'});
-        return;
-      }
-      cargoSubmitError.hidden = true;
-      cargoSubmitBtn.disabled = true;
-      cargoSubmitBtn.textContent = 'Надсилаємо…';
-
-      var d = new FormData(cargoForm);
-      var truckVal = d.get('cargoTruckType');
-      var routeVal = d.get('cargoRoute');
-      var cabinVal = d.get('cargoCabinType');
-      var rateVal  = (d.get('cargoRate')||'').trim();
-      var rateData = getRates(truckVal, routeVal, cabinVal);
-      var rateInfo = rateData ? ' (ринок: ' + rateData.min + '-' + rateData.max + ' грн/км)' : '';
-
-      var message =
-        '<b>📦 Нова заявка - Потрібен вантаж</b>\n\n' +
-        "Ім'я: " + escapeHtml(d.get('cargoFullname')) + '\n' +
-        'Телефон: ' + escapeHtml(d.get('cargoPhone')) + '\n' +
-        'Тип транспорту: ' + escapeHtml(cargoTypeLabels[truckVal]||truckVal) + '\n' +
-        'Тип кузова: ' + escapeHtml(d.get('cargoCabinType')) + '\n' +
-        'Модель: ' + escapeHtml(d.get('cargoModel')) + '\n' +
-        'Рік випуску: ' + escapeHtml(d.get('cargoYear')) + '\n' +
-        'Кількість: ' + escapeHtml(cargoCountLabels[d.get('cargoCount')]||d.get('cargoCount')) + '\n' +
-        'Маршрут: ' + escapeHtml(cargoRouteLabels[d.get('cargoRoute')]||d.get('cargoRoute')) + '\n' +
-        'Мін. ставка: ' + (rateVal ? escapeHtml(rateVal) + ' грн/км' + rateInfo : 'не вказано');
-
-      fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({chat_id:TELEGRAM_CHAT_ID, text:message, parse_mode:'HTML'})
-      })
-      .then(function(r){ return r.json(); })
-      .then(function(json){
-        if (!json.ok) throw new Error(json.description||'error');
-        cargoForm.hidden = true;
-        cargoSuccessState.hidden = false;
-        cargoSuccessMsg.textContent = 'Дякуємо! Зателефонуємо вам протягом доби.';
-        cargoSuccessState.scrollIntoView({behavior:'smooth',block:'start'});
-      })
-      .catch(function(err){
-        cargoSubmitBtn.disabled = false;
-        cargoSubmitBtn.textContent = 'Надіслати заявку';
-        cargoSubmitError.hidden = false;
-        console.error(err);
-      });
-    });
-  }
   var companyForm = document.getElementById('companyForm');
   if (companyForm) {
     var companySuccessState = document.getElementById('companySuccessState');
@@ -1526,92 +1448,236 @@ document.addEventListener('DOMContentLoaded', function () {
   var successState = document.getElementById('successState');
   var successMsg = document.getElementById('successMsg');
 
-  var categoryGroup = document.getElementById('categoryGroup');
-  if (categoryGroup) {
-    categoryGroup.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
-      cb.addEventListener('change', function () {
-        cb.closest('.chip').classList.toggle('is-checked', cb.checked);
+  /* ── Універсальний обробник чипів (checkbox + radio) ── */
+  document.querySelectorAll('.chip-group').forEach(function (grp) {
+    grp.addEventListener('change', function (e) {
+      var t = e.target;
+
+      /* Взаємне виключення: варіант "Не ..." не поєднується з рештою */
+      if (t && t.type === 'checkbox' && t.checked) {
+        var isEsc = t.hasAttribute('data-exclusive');
+        grp.querySelectorAll('input[type="checkbox"]').forEach(function (o) {
+          if (o === t) { return; }
+          if (isEsc || o.hasAttribute('data-exclusive')) { o.checked = false; }
+        });
+      }
+
+      grp.querySelectorAll('.chip').forEach(function (ch) {
+        var inp = ch.querySelector('input');
+        ch.classList.toggle('is-checked', !!(inp && inp.checked));
       });
+    });
+  });
+
+  if (!form) { return; }
+
+  /* ── Порядок і підписи полів анкети ── */
+  var FIELDS = [
+    ['lastname',   'Прізвище'],
+    ['firstname',  "Ім'я"],
+    ['patronymic', 'По батькові'],
+    ['phone',      'Телефон'],
+    ['messenger',  "Зв'язок"],
+    ['birthdate',  'Дата народження'],
+    ['region',    'Область'],
+    ['city',      'Місто/село'],
+    ['category',  'Категорії прав'],
+    ['dcard',     'Картка водія'],
+    ['code95',    'Код 95'],
+    ['passport',  'Закордонний паспорт'],
+    ['visa',      'Віза / дозвіл ЄС'],
+    ['adr',       'ADR'],
+    ['mil',       'Військовий облік'],
+    ['defer',     'Відстрочка/бронювання'],
+    ['exit',      'Дозвіл на виїзд'],
+    ['expTotal',  'Стаж на вантажівці'],
+    ['expIntl',   'Стаж міжнародних'],
+    ['countries', 'Країни'],
+    ['trailers',  'Причепи'],
+    ['brands',    'Марки тягачів'],
+    ['tacho',     'Тахограф'],
+    ['tripLen',   'Максимум у рейсі'],
+    ['worked',       'Працював за наймом'],
+    ['prevCompany',  'Остання компанія'],
+    ['prevDuration', 'Скільки пропрацював'],
+    ['leaveReason',  'Причина звільнення'],
+    ['prevContact',  'Контакт роботодавця'],
+    ['base',      'Бажана база'],
+    ['salary',    'Очікувана з/п'],
+    ['startDate', 'Готовий вийти'],
+    ['housing',   'Потрібне житло'],
+    ['pair',      'Робота в парі'],
+    ['langs',     'Мови'],
+    ['crash',     'ДТП за 3 роки'],
+    ['ban',       'Позбавлення прав'],
+    ['source',    'Джерело']
+  ];
+
+  /* Обов'язкові поля */
+  var REQUIRED = ['lastname','firstname','patronymic','phone','messenger','birthdate','region','city','category',
+                  'dcard','code95','passport','visa','adr',
+                  'mil','defer','exit',
+                  'expTotal','expIntl','countries','trailers','brands','tacho','tripLen',
+                  'worked','prevCompany','prevDuration','leaveReason',
+                  'base','salary','startDate','housing','pair',
+                  'langs','crash','ban','source'];
+
+  /* Вік рахується автоматично з дати народження */
+  function calcAge(iso) {
+    if (!iso) { return null; }
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) { return null; }
+    var now = new Date();
+    var age = now.getFullYear() - d.getFullYear();
+    var m = now.getMonth() - d.getMonth();
+    if (m < 0 || (m === 0 && now.getDate() < d.getDate())) { age--; }
+    return age;
+  }
+
+  function formatDate(iso) {
+    if (!iso) { return ''; }
+    var pr = iso.split('-');
+    return pr.length === 3 ? pr[2] + '.' + pr[1] + '.' + pr[0] : iso;
+  }
+
+  var birthInput = document.getElementById('birthdate');
+  var ageHint = document.getElementById('ageHint');
+  if (birthInput && ageHint) {
+    birthInput.addEventListener('change', function () {
+      var a = calcAge(birthInput.value);
+      if (a === null || a < 0 || a > 120) { ageHint.hidden = true; return; }
+      var word = (a % 10 === 1 && a % 100 !== 11) ? 'рік'
+               : ((a % 10 >= 2 && a % 10 <= 4) && !(a % 100 >= 12 && a % 100 <= 14)) ? 'роки'
+               : 'років';
+      ageHint.textContent = 'Вік: ' + a + ' ' + word;
+      ageHint.hidden = false;
     });
   }
 
-  function getSelectedCategories(formEl) {
-    return Array.prototype.slice.call(formEl.querySelectorAll('input[name="category"]:checked'))
-      .map(function (cb) { return cb.value; });
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
-  function setError(fieldName, message) {
-    var errorEl = form.querySelector('.error[data-for="' + fieldName + '"]');
-    var field = form.querySelector('[name="' + fieldName + '"]');
-    if (errorEl) { errorEl.textContent = message || ''; }
-    if (field) {
-      var wrap = field.closest('.field');
+  /* Читає значення поля незалежно від типу контролу */
+  function readValue(name) {
+    var nodes = form.querySelectorAll('[name="' + name + '"]');
+    if (!nodes.length) { return ''; }
+    var first = nodes[0];
+
+    if (first.tagName === 'SELECT') {
+      return first.value ? first.value.trim() : '';
+    }
+    if (first.type === 'checkbox' || first.type === 'radio') {
+      var picked = [];
+      nodes.forEach(function (n) { if (n.checked) { picked.push(n.value); } });
+      return picked.join(', ');
+    }
+    return (first.value || '').trim();
+  }
+
+  function setError(name, message) {
+    var errEl = form.querySelector('.error[data-for="' + name + '"]');
+    var ctrl  = form.querySelector('[name="' + name + '"]');
+    if (errEl) { errEl.textContent = message || ''; }
+    if (ctrl) {
+      var wrap = ctrl.closest('.field');
       if (wrap) { wrap.classList.toggle('has-error', !!message); }
     }
   }
 
   function validate() {
-    var valid = true;
-    var data = new FormData(form);
+    var ok = true;
 
-    var fullname = (data.get('fullname') || '').trim();
-    if (fullname.length < 3) { setError('fullname', "Вкажи ім'я та прізвище"); valid = false; }
-    else { setError('fullname', ''); }
+    REQUIRED.forEach(function (name) {
+      var ctrl0 = form.querySelector('[name="' + name + '"]');
+      if (ctrl0 && ctrl0.closest('[hidden]')) { setError(name, ''); return; }
 
-    var age = parseInt(data.get('age'), 10);
-    if (!age || age < 16 || age > 75) { setError('age', 'Вкажи реальний вік'); valid = false; }
-    else { setError('age', ''); }
+      var val = readValue(name);
+      var msg = '';
 
-    var phoneDigits = (data.get('phone') || '').replace(/\D/g, '');
-    if (phoneDigits.length < 9) { setError('phone', 'Перевір номер телефону'); valid = false; }
-    else { setError('phone', ''); }
+      if (name === 'lastname') {
+        if (val.length < 2) { msg = 'Вкажи прізвище'; }
+      } else if (name === 'firstname') {
+        if (val.length < 2) { msg = "Вкажи ім'я"; }
+      } else if (name === 'patronymic') {
+        if (val.length < 3) { msg = 'Вкажи по батькові'; }
+      } else if (name === 'birthdate') {
+        var a = calcAge(val);
+        if (a === null) { msg = 'Вкажи дату народження'; }
+        else if (a < 18 || a > 70) { msg = 'Вік має бути від 18 до 70 років'; }
+      } else if (name === 'phone') {
+        if (val.replace(/\D/g,'').length < 9) { msg = 'Перевір номер телефону'; }
+      } else if (name === 'city') {
+        if (val.length < 2) { msg = 'Вкажи місто або село'; }
+      } else if (name === 'prevCompany') {
+        if (val.length < 2) { msg = 'Вкажи назву компанії'; }
+      } else if (!val) {
+        msg = 'Обери варіант';
+      }
 
-    var city = (data.get('city') || '').trim();
-    if (city.length < 3) { setError('city', 'Вкажи область і місто'); valid = false; }
-    else { setError('city', ''); }
+      setError(name, msg);
+      if (msg) { ok = false; }
+    });
 
-    if (!data.get('experience')) { setError('experience', 'Обери варіант'); valid = false; }
-    else { setError('experience', ''); }
-
-    if (!data.get('vehicle')) { setError('vehicle', 'Обери варіант'); valid = false; }
-    else { setError('vehicle', ''); }
-
-    if (getSelectedCategories(form).length === 0) { setError('category', 'Обери хоча б одну категорію'); valid = false; }
-    else { setError('category', ''); }
-
-    return valid;
+    return ok;
   }
+
+  /* Блок попередньої роботи показуємо лише тим, хто вже працював */
+  var prevJobDetails = document.getElementById('prevJobDetails');
+  form.addEventListener('change', function (e) {
+    if (!e.target || e.target.name !== 'worked' || !prevJobDetails) { return; }
+    var worked = e.target.value === 'Так';
+    prevJobDetails.hidden = !worked;
+    if (!worked) {
+      prevJobDetails.querySelectorAll('input, select').forEach(function (el) {
+        el.value = '';
+        if (el.tagName === 'SELECT') { el.selectedIndex = 0; }
+      });
+      ['prevCompany','prevDuration','leaveReason'].forEach(function (n) { setError(n, ''); });
+    }
+  });
+
+  /* Знімає помилку одразу після вибору */
+  form.addEventListener('change', function (e) {
+    var name = e.target && e.target.name;
+    if (name && REQUIRED.indexOf(name) !== -1) { setError(name, ''); }
+  });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+
     if (!validate()) {
-      var firstError = form.querySelector('.has-error');
-      if (firstError) { firstError.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      var firstErr = form.querySelector('.has-error');
+      if (firstErr) { firstErr.scrollIntoView({ behavior:'smooth', block:'center' }); }
       return;
     }
 
-    var submitBtn = form.querySelector('.btn-submit');
+    var submitBtn   = form.querySelector('.btn-submit');
     var submitError = document.getElementById('submitError');
     submitError.hidden = true;
     submitBtn.disabled = true;
     submitBtn.textContent = 'Надсилаємо…';
 
-    var data = new FormData(form);
-    var firstName = (data.get('fullname') || '').trim().split(' ')[0] || 'друже';
+    var firstName = readValue('firstname') || 'друже';
+    var cats = readValue('category');
 
-    var vehicleValue = data.get('vehicle');
-    var vehicleText = vehicleLabels[vehicleValue] || vehicleValue || '';
-    var categoriesText = getSelectedCategories(form).join(', ');
+    var lines = [];
+    FIELDS.forEach(function (f) {
+      var val = readValue(f[0]);
+      if (!val) { return; }
+      if (f[0] === 'birthdate') {
+        var a = calcAge(val);
+        val = formatDate(val) + (a === null ? '' : '  (' + a + ' р.)');
+      }
+      lines.push(f[1] + ': ' + escapeHtml(val));
+    });
 
-    var message =
-      "<b>Нова заявка - водій категорії " + escapeHtml(categoriesText) + "</b>\n\n" +
-      "Ім'я та Прізвище: " + escapeHtml(data.get('fullname')) + "\n" +
-      "Вік: " + escapeHtml(data.get('age')) + "\n" +
-      "Номер телефону: " + escapeHtml(data.get('phone')) + "\n" +
-      "Місто проживання: " + escapeHtml(data.get('city')) + "\n" +
-      "Категорія прав: " + escapeHtml(categoriesText) + "\n" +
-      "Стаж водіння: " + escapeHtml(experienceLabels[data.get('experience')] || data.get('experience')) + "\n" +
-      "На чому їздив: " + escapeHtml(vehicleText);
+    var pib = [readValue('lastname'), readValue('firstname'), readValue('patronymic')]
+                .filter(Boolean).join(' ');
+    var message = '<b>🚛 ' + escapeHtml(pib) + (cats ? ' — ' + escapeHtml(cats) : '') + '</b>\n\n'
+                + lines.join('\n');
 
     fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
       method: 'POST',
@@ -1628,101 +1694,15 @@ document.addEventListener('DOMContentLoaded', function () {
         form.hidden = true;
         successState.hidden = false;
         successMsg.textContent = 'Дякуємо, ' + firstName + '! Зателефонуємо тобі протягом дня на вказаний номер.';
-        successState.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        successState.scrollIntoView({ behavior:'smooth', block:'start' });
       })
       .catch(function (err) {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Надіслати заявку';
+        submitBtn.textContent = 'Надіслати анкету';
         submitError.hidden = false;
         console.error('Telegram send error:', err);
       });
   });
-
-  /* ── LICENSE FORM (Потрібні права) ── */
-  var licenseForm = document.getElementById('licenseForm');
-  if (licenseForm) {
-    var licSuccessState = document.getElementById('licSuccessState');
-    var licSuccessMsg   = document.getElementById('licSuccessMsg');
-    var licSubmitError  = document.getElementById('licSubmitError');
-    var licSubmitBtn    = document.getElementById('licSubmitBtn');
-
-    var licHaveLabels = {
-      'none':'Немає', 'B':'B', 'C':'C', 'BC':'B та C'
-    };
-    var licWhenLabels = {
-      'asap':'Якнайшвидше',
-      'month':'Цього місяця',
-      'info':'Просто дізнаюсь ціну'
-    };
-
-    function setLicError(fieldName, message) {
-      var errorEl = licenseForm.querySelector('.error[data-for="' + fieldName + '"]');
-      var field   = licenseForm.querySelector('[name="' + fieldName + '"]');
-      if (errorEl) errorEl.textContent = message || '';
-      if (field) {
-        var wrap = field.closest('.field');
-        if (wrap) wrap.classList.toggle('has-error', !!message);
-      }
-    }
-
-    function validateLicense() {
-      var valid = true;
-      var d = new FormData(licenseForm);
-      if ((d.get('licFullname')||'').trim().length < 2){ setLicError('licFullname','Вкажіть ім\'я'); valid=false; } else setLicError('licFullname','');
-      var ph = (d.get('licPhone')||'').replace(/\D/g,'');
-      if (ph.length < 9){ setLicError('licPhone','Перевірте номер'); valid=false; } else setLicError('licPhone','');
-      var age = parseInt(d.get('licAge'),10);
-      if (!age||age<16||age>70){ setLicError('licAge','Вкажіть реальний вік'); valid=false; } else setLicError('licAge','');
-      if ((d.get('licCity')||'').trim().length < 3){ setLicError('licCity','Вкажіть місто або область'); valid=false; } else setLicError('licCity','');
-      if (!d.get('licWant')){ setLicError('licWant','Оберіть категорію'); valid=false; } else setLicError('licWant','');
-      if (!d.get('licHave')){ setLicError('licHave','Оберіть варіант'); valid=false; } else setLicError('licHave','');
-      if (!d.get('licWhen')){ setLicError('licWhen','Оберіть варіант'); valid=false; } else setLicError('licWhen','');
-      return valid;
-    }
-
-    licenseForm.addEventListener('submit', function(e){
-      e.preventDefault();
-      if (!validateLicense()){
-        var firstErr = licenseForm.querySelector('.has-error');
-        if (firstErr) firstErr.scrollIntoView({behavior:'smooth',block:'center'});
-        return;
-      }
-      licSubmitError.hidden = true;
-      licSubmitBtn.disabled = true;
-      licSubmitBtn.textContent = 'Надсилаємо…';
-
-      var d = new FormData(licenseForm);
-      var message =
-        '<b>📋 Нова заявка - Потрібні права</b>\n\n' +
-        "Ім'я: " + escapeHtml(d.get('licFullname')) + '\n' +
-        'Телефон: ' + escapeHtml(d.get('licPhone')) + '\n' +
-        'Вік: ' + escapeHtml(d.get('licAge')) + '\n' +
-        'Місто/Область: ' + escapeHtml(d.get('licCity')) + '\n' +
-        'Хоче відкрити: ' + escapeHtml(d.get('licWant')) + '\n' +
-        'Вже має: ' + escapeHtml(licHaveLabels[d.get('licHave')]||d.get('licHave')) + '\n' +
-        'Коли розпочати: ' + escapeHtml(licWhenLabels[d.get('licWhen')]||d.get('licWhen'));
-
-      fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({chat_id:TELEGRAM_CHAT_ID, text:message, parse_mode:'HTML'})
-      })
-      .then(function(r){ return r.json(); })
-      .then(function(json){
-        if (!json.ok) throw new Error(json.description||'error');
-        licenseForm.hidden = true;
-        licSuccessState.hidden = false;
-        licSuccessMsg.textContent = 'Дякуємо! Зателефонуємо вам протягом доби.';
-        licSuccessState.scrollIntoView({behavior:'smooth',block:'start'});
-      })
-      .catch(function(err){
-        licSubmitBtn.disabled = false;
-        licSubmitBtn.textContent = 'Надіслати заявку';
-        licSubmitError.hidden = false;
-        console.error(err);
-      });
-    });
-  }
 
 });
 </script>
