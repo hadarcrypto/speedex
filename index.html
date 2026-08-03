@@ -1420,6 +1420,9 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   var TELEGRAM_BOT_TOKEN = '8987003105:AAFyf6Xhe3KAXjsjJ7wvL9I0jyp8Bnh3Mdc';
   var TELEGRAM_CHAT_ID   = '7080422239';
+
+  /* Куди анкета лягає як кандидат у базі Scout */
+  var SCOUT_API = 'https://sc0ut.vercel.app/api/submit-candidate';
   /* ==================================================== */
 
   var experienceLabels = {
@@ -1679,7 +1682,28 @@ document.addEventListener('DOMContentLoaded', function () {
     var message = '<b>🚛 ' + escapeHtml(pib) + (cats ? ' — ' + escapeHtml(cats) : '') + '</b>\n\n'
                 + lines.join('\n');
 
-    fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
+    /* Анкета йде у два місця одночасно: у Telegram — щоб побачити її
+       негайно, і в Scout — щоб вона стала кандидатом у базі й пішла
+       на модерацію. Якщо один канал упав, другий рятує заявку. */
+
+    var payload = {};
+    FIELDS.forEach(function (f) {
+      var v = readValue(f[0]);
+      if (v) { payload[f[0]] = v; }
+    });
+
+    var toScout = fetch(SCOUT_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (json) {
+        if (!json.ok) { throw new Error(json.error || 'Scout error'); }
+        return json;
+      });
+
+    var toTelegram = fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -1691,17 +1715,29 @@ document.addEventListener('DOMContentLoaded', function () {
       .then(function (res) { return res.json(); })
       .then(function (json) {
         if (!json.ok) { throw new Error(json.description || 'Telegram API error'); }
-        form.hidden = true;
-        successState.hidden = false;
-        successMsg.textContent = 'Дякуємо, ' + firstName + '! Зателефонуємо тобі протягом дня на вказаний номер.';
-        successState.scrollIntoView({ behavior:'smooth', block:'start' });
-      })
-      .catch(function (err) {
+        return json;
+      });
+
+    Promise.allSettled([toScout, toTelegram]).then(function (results) {
+      results.forEach(function (r, i) {
+        if (r.status === 'rejected') {
+          console.error(i === 0 ? 'Scout:' : 'Telegram:', r.reason);
+        }
+      });
+
+      /* Заявка вважається прийнятою, якщо дійшла хоча б кудись */
+      if (!results.some(function (r) { return r.status === 'fulfilled'; })) {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Надіслати анкету';
         submitError.hidden = false;
-        console.error('Telegram send error:', err);
-      });
+        return;
+      }
+
+      form.hidden = true;
+      successState.hidden = false;
+      successMsg.textContent = 'Дякуємо, ' + firstName + '! Зателефонуємо тобі протягом дня на вказаний номер.';
+      successState.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
   });
 
 });
